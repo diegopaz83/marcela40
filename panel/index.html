@@ -93,7 +93,7 @@ function pintar() {
   lista.slice().reverse().forEach(s => {
     const el = document.createElement('div'); el.className = 'item';
     el.innerHTML = `
-      ${s.url ? '<video class="mini" controls playsinline preload="metadata"></video>' : '<div class="mini" style="display:flex;align-items:center;justify-content:center;color:#8E8474;font-size:13px">Sin video</div>'}
+      ${s.url ? '<video class="mini" playsinline preload="metadata"></video>' : '<div class="mini" style="display:flex;align-items:center;justify-content:center;color:#8E8474;font-size:13px">Sin video</div>'}
       <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
         <div style="display:flex;justify-content:space-between;gap:8px"><b class="t" style="font-family:var(--serif);font-size:20px;color:var(--crema)"></b><span class="d" style="font-size:13px;color:var(--gris-2)"></span></div>
         <div class="a" style="font-size:15px;color:var(--texto-2)"></div>
@@ -103,7 +103,16 @@ function pintar() {
           <button class="borrar">Borrar</button>
         </div>
       </div>`;
-    if (s.url) el.querySelector('video').src = s.url;
+    if (s.url) {
+      const v = el.querySelector('video'); v.src = s.url;
+      v.onclick = () => {
+        v.controls = true; v.play().catch(() => {});
+        if (v.webkitEnterFullscreen && !v.requestFullscreen) v.webkitEnterFullscreen();
+        else v.requestFullscreen?.().catch(() => {});
+      };
+      const fuera = () => { if (!document.fullscreenElement && !v.webkitDisplayingFullscreen) { v.pause(); v.controls = false; } };
+      v.addEventListener('fullscreenchange', fuera); v.addEventListener('webkitendfullscreen', fuera);
+    }
     el.querySelector('.t').textContent = `Saludo nº ${s.n}`;
     el.querySelector('.d').textContent = s.duracion ? `0:${String(s.duracion).padStart(2, '0')}` : '';
     const ap = s.apodo ? `Le dice ${CONFIG.apodos[s.apodo] || s.apodo}` : 'Sin apodo';
