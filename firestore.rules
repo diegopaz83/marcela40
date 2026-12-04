@@ -8,7 +8,7 @@ service cloud.firestore {
         ? request.auth.token.email : '';
     }
     function esDiego()   { return correo() in ['diegopaz83@gmail.com']; }
-    function esMarcela() { return correo() in ['CORREO_DE_MARCELA@gmail.com']; }
+    function esMarcela() { return correo() in ['marcefisio1212@gmail.com']; }
 
     // Cada saludo: cualquiera puede CREAR uno (sin cuenta), nadie más lo puede leer
     match /saludos/{id} {

@@ -8,7 +8,7 @@ service firebase.storage {
         ? request.auth.token.email : '';
     }
     function esDiego()   { return correo() in ['diegopaz83@gmail.com']; }
-    function esMarcela() { return correo() in ['CORREO_DE_MARCELA@gmail.com']; }
+    function esMarcela() { return correo() in ['marcefisio1212@gmail.com']; }
 
     match /saludos/{archivo} {
       // Cualquiera sube un video nuevo (sin cuenta); no se puede sobrescribir
