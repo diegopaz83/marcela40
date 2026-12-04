@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para celebrar a Marcela</title>
+<meta name="description" content="Estás invitado a celebrar los 40 de Marcela.">
+<meta property="og:title" content="Para celebrar a Marcela">
+<meta property="og:description" content="Estás invitado. Sábado 12 de diciembre · Cali">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0908">
+<link rel="stylesheet" href="css/estilo.css">
+<style>
+  .hero{height:100svh;min-height:680px;max-height:900px}
+  .hero > *{position:absolute}
+  .top{top:18px;left:20px;right:20px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.28em;color:var(--oro);font-weight:500}
+  .linea{top:40px;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+  .mast{top:46px;left:0;right:0;text-align:center;font-family:var(--serif);font-weight:700;font-size:clamp(56px,19vw,80px);line-height:1;color:var(--crema)}
+  .cuarenta{top:13%;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;font-weight:800;font-size:clamp(260px,88vw,380px);line-height:1;letter-spacing:-.04em}
+  .portada{width:112px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+  .portada div:first-child{font-size:10px;letter-spacing:.26em;color:var(--oro);font-weight:600}
+  .portada div:last-child{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.1}
+  .feliz{bottom:118px;left:0;right:0;text-align:center;font-family:var(--script);font-size:60px;line-height:1;color:#F6E3AE;transform:rotate(-6deg);text-shadow:0 0 18px rgba(217,178,95,.7),0 3px 8px rgba(0,0,0,.9)}
+  .abajo{bottom:22px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px;letter-spacing:.18em;font-weight:500}
+  .cortina{inset:0;background:radial-gradient(ellipse at 50% 45%,#1A1410 0%,#050404 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;transition:opacity 1.3s ease;z-index:5}
+  .cortina.ida{opacity:0;pointer-events:none}
+  .cuenta{width:120px;height:120px;border-radius:50%;border:1px solid var(--oro);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:800;font-size:72px;line-height:1}
+  .detalles{padding:44px 24px 48px;display:flex;flex-direction:column;gap:26px;background:linear-gradient(#070605,var(--negro) 120px)}
+  .dato{display:flex;gap:16px;align-items:flex-start}
+  .dato svg{flex:none}
+  .dato .l{font-size:12px;letter-spacing:.24em;color:var(--gris)}
+  .dato .v{font-size:21px;line-height:1.3}
+  .pendiente{display:inline-block;margin-top:4px;font-size:18px;padding:4px 14px;border:1px dashed var(--oro);border-radius:999px;color:var(--oro-claro)}
+  .contador{display:flex;align-items:center;gap:10px}
+  .contador button{width:52px;height:52px;border-radius:50%;border:1px solid var(--oro);background:transparent;color:var(--oro-claro);font:500 26px var(--sans);cursor:pointer}
+  .contador output{min-width:40px;text-align:center;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--crema)}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="escena hero" aria-label="Portada">
+    <div class="top"><span>EDICIÓN ESPECIAL</span><span>Nº 40 · DIC 2026</span></div>
+    <div class="linea"></div>
+    <h1 class="mast">MARCELA</h1>
+    <div class="cuarenta gold" aria-hidden="true">40</div>
+
+    <div class="globo g flota" aria-hidden="true" style="top:150px;left:-26px;width:96px;height:112px"></div>
+    <div class="globo n flota" aria-hidden="true" style="top:238px;left:22px;width:70px;height:82px;animation-delay:-1.5s"></div>
+    <div class="globo n flota" aria-hidden="true" style="top:126px;right:-18px;width:88px;height:102px;animation-delay:-2.5s"></div>
+    <div class="globo c flota" aria-hidden="true" style="top:214px;right:16px;width:74px;height:86px;animation-delay:-3.5s"></div>
+
+    <div class="piso" style="bottom:96px;left:50%;transform:translateX(-50%);width:250px;height:40px"></div>
+    <div class="bailando" id="baile" role="img" aria-label="Marcela bailando" style="bottom:104px;left:50%;transform:translateX(-50%);width:300px;height:min(500px,58svh)"></div>
+
+    <div class="portada" style="top:38%;left:18px"><div>EXCLUSIVA</div><div>La fiesta del año</div></div>
+    <div class="portada" style="top:52%;right:16px;text-align:right"><div>PORTADA</div><div>40 años siendo icono</div></div>
+
+    <div class="feliz" aria-hidden="true">Feliz cumpleaños</div>
+    <div class="abajo"><span data-c="fechaCorta"></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9B25F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="confeti oculto" id="confeti" aria-hidden="true"></div>
+
+    <div class="cortina" id="cortina">
+      <div class="kicker" style="font-size:13px;letter-spacing:.32em">Para celebrar a</div>
+      <div class="gold script" style="font-size:96px;line-height:1.1;padding:0 10px" data-c="festejada"></div>
+      <div class="suave" style="margin-top:18px;font-size:16px">La fiesta empieza en</div>
+      <div class="cuenta gold pulso" id="cuenta" aria-live="polite">3</div>
+      <button class="enlace" id="entrar">Entrar ya</button>
+    </div>
+  </section>
+
+  <section class="detalles">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="kicker">Estás invitado</div>
+      <h2 style="font-size:40px;line-height:1.08">Ven a celebrar sus <span class="gold" style="font-style:italic;font-weight:800">40</span> con nosotros</h2>
+    </div>
+    <div class="regla"></div>
+
+    <div class="dato">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B25F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <div><div class="l">CUÁNDO</div><div class="v" data-c="fechaTexto"></div></div>
+    </div>
+    <div class="dato">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B25F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      <div><div class="l">HORA</div><div id="hora"></div></div>
+    </div>
+    <div class="dato">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B25F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:1">
+        <div><div class="l">DÓNDE</div><div class="v" data-c="lugar"></div></div>
+        <a id="mapa" class="btn-linea" target="_blank" rel="noopener" style="min-height:52px;font-size:17px">Ver en el mapa</a>
+      </div>
+    </div>
+
+    <div class="tarjeta" style="display:flex;flex-direction:column;gap:18px;margin-top:6px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div style="font-size:19px;font-weight:500">¿Cuántos van?</div>
+        <div class="contador">
+          <button id="menos" aria-label="Uno menos">−</button>
+          <output id="personas" aria-live="polite">2</output>
+          <button id="mas" aria-label="Uno más">+</button>
+        </div>
+      </div>
+      <a id="wa" class="btn-oro" target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#140F0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg>
+        Confirmar por WhatsApp
+      </a>
+      <div class="suave centro" style="font-size:15px">Se abre WhatsApp con el mensaje listo. Solo toca enviar.</div>
+    </div>
+
+    <div class="centro" style="padding-top:12px">
+      <div style="font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:.06em;color:var(--crema)">MARCELA <span class="gold" style="font-style:italic">40</span></div>
+      <div style="font-size:11px;letter-spacing:.3em;color:var(--gris-2);margin-top:6px">EDICIÓN ESPECIAL · CALI 2026</div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { CONFIG } from './config.js';
+import { $, rellenar, bailar, confeti } from './js/comun.js';
+
+rellenar();
+document.title = `Para celebrar a ${CONFIG.festejada}`;
+bailar($('#baile'), './img/');
+confeti($('#confeti'), 11);
+
+// Apertura automática: 3, 2, 1
+let n = 3;
+const abrir = () => { clearInterval(t); $('#cortina').classList.add('ida'); $('#confeti').classList.remove('oculto'); };
+const t = setInterval(() => { n--; if (n <= 0) abrir(); else $('#cuenta').textContent = n; }, 1000);
+$('#entrar').addEventListener('click', abrir);
+
+// Hora y mapa: «Por confirmar» hasta que se llenen en config.js
+$('#hora').innerHTML = CONFIG.hora
+  ? `<div class="v"></div>` : `<span class="pendiente">Por confirmar</span>`;
+if (CONFIG.hora) $('#hora .v').textContent = CONFIG.hora;
+const mapa = $('#mapa');
+if (CONFIG.mapa) { mapa.href = CONFIG.mapa; }
+else { mapa.removeAttribute('href'); mapa.setAttribute('aria-disabled', 'true'); mapa.textContent = 'Mapa disponible pronto'; mapa.style.opacity = '.55'; mapa.style.borderColor = '#4A3F31'; mapa.style.color = '#BFB4A3'; }
+
+// Confirmar por WhatsApp
+let personas = 2;
+function pintar() {
+  $('#personas').textContent = personas;
+  const msg = `¡Hola, ${CONFIG.organizador}! Te confirmo que voy al cumpleaños de ${CONFIG.festejada}. Somos ${personas} ${personas === 1 ? 'persona' : 'personas'}.`;
+  $('#wa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+$('#menos').onclick = () => { personas = Math.max(1, personas - 1); pintar(); };
+$('#mas').onclick = () => { personas = Math.min(20, personas + 1); pintar(); };
+pintar();
+</script>
+</body>
+</html>

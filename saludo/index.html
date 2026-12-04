@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un saludo para Marcela</title>
+<meta name="description" content="Te toma solo 40 segundos.">
+<meta property="og:title" content="Un saludo para Marcela">
+<meta property="og:description" content="Te toma solo 40 segundos.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0908">
+<link rel="stylesheet" href="../css/estilo.css">
+<style>
+  .hero{height:470px}
+  .hero > *{position:absolute}
+  .num{top:64px;left:-6px;font-family:var(--serif);font-style:italic;font-weight:800;font-size:270px;line-height:1;letter-spacing:-.05em}
+  .seg{top:300px;left:24px;font-family:var(--script);font-size:62px;line-height:1;color:#F6E3AE;transform:rotate(-7deg);text-shadow:0 0 16px rgba(217,178,95,.65),0 3px 8px rgba(0,0,0,.9)}
+  .cuerpo{padding:30px 24px 40px;display:flex;flex-direction:column;gap:22px}
+  .puntos{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;width:100%}
+  .puntos span{display:block;aspect-ratio:1;border-radius:50%;border:1px solid #5A4C38}
+  .puntos span.lleno{border-color:transparent;background:radial-gradient(circle at 35% 30%,#FFF4CC,#D9B25F 50%,#8C6420)}
+  .vista{flex-direction:column;gap:16px;min-height:100svh;padding:18px 20px 28px;background:radial-gradient(ellipse 90% 60% at 50% 35%,#2A1F15 0%,#0F0B08 60%,#070605 100%)}
+  .barra-top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+  .marco{position:relative;flex:1;min-height:360px;max-height:62svh;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#3B342C,#16120E 75%);box-shadow:0 0 0 1px var(--oro),0 0 0 7px #120E0B,0 0 0 8px var(--borde)}
+  .marco video{width:100%;height:100%;object-fit:cover;display:block;background:#0f0c09}
+  .espejo{transform:scaleX(-1)}
+  .guia{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .aviso{position:absolute;left:16px;right:16px;bottom:16px;padding:12px 14px;border-radius:14px;background:rgba(10,8,6,.72);font-size:16px;text-align:center}
+  .rec{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.6);font-size:16px;font-weight:600}
+  .rec i{width:11px;height:11px;border-radius:50%;background:#E5484D;animation:late 1s infinite}
+  .anillo{position:absolute;right:14px;bottom:14px;width:112px;height:112px}
+  .anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .anillo b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:800;font-size:46px;color:#FFF8E6;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .acciones{display:flex;flex-direction:column;gap:10px}
+  .icono{width:112px;height:112px;border-radius:50%;border:1px solid var(--oro);display:flex;align-items:center;justify-content:center;background:rgba(217,178,95,.08)}
+  .medio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+</style>
+</head>
+<body>
+<main class="app">
+
+<!-- 1. INICIO -->
+<div class="pantalla on" id="s-inicio" style="flex-direction:column">
+  <section class="escena hero" aria-label="Portada">
+    <div class="masthead" style="top:18px;left:20px;right:20px">
+      <span class="marca">MARCELA <i class="gold">40</i></span>
+      <span class="kicker" style="font-size:11px">Un saludo en video</span>
+    </div>
+    <div class="regla" style="top:52px;left:20px;right:20px"></div>
+    <div class="num gold" aria-hidden="true">40</div>
+    <div class="seg" aria-hidden="true">segundos</div>
+    <div class="globo g flota" aria-hidden="true" style="top:74px;right:-20px;width:84px;height:98px"></div>
+    <div class="globo n flota" aria-hidden="true" style="top:150px;right:58px;width:58px;height:68px;animation-delay:-2s"></div>
+    <div class="piso" style="bottom:4px;right:6px;width:180px;height:28px"></div>
+    <div class="bailando" id="baile" role="img" aria-label="Marcela bailando" style="bottom:10px;right:8px;width:200px;height:334px"></div>
+  </section>
+
+  <section class="cuerpo">
+    <h1 style="font-size:31px;line-height:1.15">Regálame 40 segundos de tu tiempo para desearle feliz cumpleaños a <span class="gold script" style="font-size:44px">Marcela</span></h1>
+
+    <div class="tarjeta" style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo le dices tú?</div><div class="kicker" style="font-size:11px">El juego</div></div>
+      <div class="opciones" id="op-apodo"></div>
+      <div class="barras oculto" id="bar-apodo"></div>
+      <div id="consejo" style="font-size:19px;font-weight:600;color:var(--oro-claro)">Elige uno y empieza tu saludo como le hablarías siempre.</div>
+    </div>
+
+    <div class="tarjeta" style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:20px;font-weight:600;color:var(--crema)">¿Hace cuánto la conoces?</div><div class="kicker" style="font-size:11px">El juego</div></div>
+      <div class="opciones" id="op-tiempo"></div>
+      <div class="barras oculto" id="bar-tiempo"></div>
+      <div id="reaccion" class="oculto" style="font-size:19px;font-weight:600;color:var(--oro-claro)"></div>
+    </div>
+
+    <button class="btn-oro" id="b-grabar">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#140F0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>
+      Grabar mi saludo
+    </button>
+    <button class="enlace" data-subir>¿Prefieres subir un video que ya tienes?</button>
+
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+      <div class="puntos" id="puntos" aria-hidden="true"></div>
+      <div class="suave" style="font-size:15px">40 globos para sus 40 · <span style="color:var(--oro-claro)" id="van"></span></div>
+    </div>
+    <div class="suave centro" style="font-size:15px;line-height:1.5">Graba antes del <b style="color:var(--oro-claro)" data-c="fechaLimite"></b>.<br>Es sorpresa: no compartas este enlace en grupos donde esté Marcela.</div>
+  </section>
+</div>
+
+<!-- 2. CÁMARA (lista / grabando) y REVISAR -->
+<div class="pantalla vista" id="s-camara">
+  <div class="barra-top">
+    <button class="enlace" id="b-volver" style="padding:0;text-decoration:none">‹ Volver</button>
+    <span class="masthead"><span class="marca" style="font-size:20px">MARCELA <i class="gold">40</i></span></span>
+  </div>
+  <div class="marco" id="marco">
+    <video id="vivo" class="espejo" autoplay muted playsinline></video>
+    <video id="repro" class="oculto" playsinline controls preload="metadata"></video>
+    <svg class="guia" id="guia" viewBox="0 0 350 500" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="175" cy="215" rx="96" ry="122" fill="none" stroke="#E6CF97" stroke-width="2" stroke-dasharray="8 8" opacity=".8"/></svg>
+    <div class="aviso" id="aviso">Pon tu cara dentro del óvalo.<br><b style="color:var(--oro-claro)" id="aviso-apodo">Empieza con su apodo.</b></div>
+    <div class="rec oculto" id="rec"><i></i>Grabando</div>
+    <div class="anillo oculto" id="anillo" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(0,0,0,.55)" stroke="rgba(255,255,255,.18)" stroke-width="6"/><circle id="arco" cx="50" cy="50" r="44" fill="none" stroke="#E6CF97" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
+      <b id="seg">40</b>
+    </div>
+  </div>
+  <p class="oculto" id="anuncio" aria-live="assertive"></p>
+  <div class="acciones" id="a-lista">
+    <div class="suave centro" style="font-size:16px">Tienes 40 segundos. Se detiene solo.</div>
+    <button class="btn-oro" id="b-empezar"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#7B1F2A"/></svg>Empezar a grabar</button>
+  </div>
+  <div class="acciones oculto" id="a-grabando">
+    <div class="suave centro" style="font-size:16px">¿Ya terminaste? Toca «Terminar».</div>
+    <button class="btn-linea" id="b-terminar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#F3DDA0"/></svg>Terminar</button>
+  </div>
+  <div class="acciones oculto" id="a-revisar">
+    <div class="suave centro" style="font-size:16px">Míralo. Si te gusta, envíalo.</div>
+    <button class="btn-oro" id="b-enviar">Enviar video</button>
+    <button class="btn-linea" id="b-regrabar">Volver a grabar</button>
+  </div>
+</div>
+
+<!-- 3. ENVIANDO -->
+<div class="pantalla vista" id="s-enviando" aria-live="polite">
+  <div class="medio">
+    <div class="gold script" style="font-size:64px;line-height:1.1">Enviando…</div>
+    <div class="pista" style="height:14px;width:100%"><i class="mia" id="prog" style="width:0"></i></div>
+    <div id="pct" style="font-family:var(--serif);font-size:30px;font-weight:700;color:var(--crema)">0 %</div>
+    <div class="suave">No cierres esta página.</div>
+  </div>
+</div>
+
+<!-- 4. ERROR AL ENVIAR -->
+<div class="pantalla vista" id="s-error">
+  <div class="medio">
+    <div class="icono"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F3DDA0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><path d="M10 11l4 4M14 11l-4 4"/></svg></div>
+    <h1 style="font-size:34px">No se pudo enviar</h1>
+    <p style="color:var(--texto-2)">Puede ser la señal. <b style="color:var(--oro-claro)">Tu video sigue guardado aquí</b>, no tienes que grabarlo otra vez.</p>
+  </div>
+  <div class="acciones">
+    <button class="btn-oro" id="b-reintentar">Intentar de nuevo</button>
+    <button class="btn-linea" id="b-vermivideo">Ver mi video</button>
+  </div>
+</div>
+
+<!-- 5. PERMISO / SIN CÁMARA -->
+<div class="pantalla vista" id="s-permiso">
+  <div class="medio">
+    <div class="icono"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F3DDA0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3M3 3l18 18"/></svg></div>
+    <h1 style="font-size:34px" id="t-permiso">Necesitamos tu cámara</h1>
+    <p style="color:var(--texto-2)" id="p-permiso">Sin ese permiso no podemos grabar. Toca «Intentar de nuevo» y elige <b style="color:var(--oro-claro)">«Permitir»</b>.</p>
+    <div class="tarjeta" style="text-align:left;font-size:16px;width:100%"><b style="color:var(--oro-claro)">¿Lo abriste desde WhatsApp?</b><br>Toca los tres puntos (⋮ o ···) y elige «Abrir en el navegador».</div>
+  </div>
+  <div class="acciones">
+    <button class="btn-oro" id="b-reintentar-cam">Intentar de nuevo</button>
+    <button class="btn-linea" data-subir>Subir un video que ya tengo</button>
+    <button class="enlace" data-inicio>Volver</button>
+  </div>
+</div>
+
+<!-- 6. LISTO -->
+<div class="pantalla vista" id="s-listo">
+  <div class="confeti" id="confeti" aria-hidden="true"></div>
+  <div class="medio">
+    <div class="globo g" aria-hidden="true" style="width:120px;height:140px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:800;font-size:46px;color:#3A2608" id="globo-n"></div>
+    <div class="kicker" id="tu-globo"></div>
+    <h1 style="font-size:34px">¡Listo! Tu saludo ya está en la pared de globos de <span class="gold script" style="font-size:46px">Marcela</span></h1>
+    <p class="suave">Gracias por regalarle 40 segundos.<br>Recuerda: es sorpresa.</p>
+  </div>
+</div>
+
+<input type="file" id="archivo" accept="video/*" class="oculto">
+</main>
+
+<script type="module">
+import { CONFIG } from '../config.js';
+import { $, $$, params, SIMULADO, rellenar, bailar, confeti, fb, leerJuego } from '../js/comun.js';
+
+rellenar();
+bailar($('#baile'));
+confeti($('#confeti'), 10);
+
+const S = { stream: null, rec: null, trozos: [], blob: null, url: null, ext: 'mp4', dur: 0, t: null, apodo: '', tiempo: '', juego: null, envio: null, intentos: 0 };
+
+function ir(id) {
+  $$('.pantalla').forEach(p => p.classList.toggle('on', p.id === id));
+  window.scrollTo(0, 0);
+  const h = $(`#${id} h1`); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+$$('[data-inicio]').forEach(b => b.onclick = () => ir('s-inicio'));
+$$('[data-subir]').forEach(b => b.onclick = () => $('#archivo').click());
+
+/* ---------- El juego ---------- */
+function opciones(cont, mapa, clave) {
+  cont.innerHTML = '';
+  Object.entries(mapa).forEach(([k, texto]) => {
+    const b = document.createElement('button');
+    b.className = 'apo'; b.textContent = texto; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { S[clave] = k; pintarJuego(); };
+    b.dataset.k = k;
+    cont.appendChild(b);
+  });
+}
+function barras(cont, mapa, conteo, elegido) {
+  const filas = Object.entries(mapa).map(([k, t]) => ({ k, t, v: (conteo[k] || 0) + (elegido === k ? 1 : 0) }));
+  const max = Math.max(1, ...filas.map(f => f.v));
+  cont.innerHTML = '';
+  const total = filas.reduce((s, f) => s + f.v, 0);
+  const cab = document.createElement('div'); cab.className = 'suave'; cab.style.fontSize = '15px';
+  cab.textContent = `Lo que dicen los ${total} que ya respondieron`;
+  cont.appendChild(cab);
+  filas.forEach(f => {
+    const d = document.createElement('div'); d.className = 'barra-fila';
+    d.innerHTML = `<div class="t"><span></span><b></b></div><div class="pista"><i></i></div>`;
+    d.querySelector('span').textContent = f.t; d.querySelector('b').textContent = f.v;
+    const i = d.querySelector('i'); i.className = f.k === elegido ? 'mia' : '';
+    cont.appendChild(d);
+    requestAnimationFrame(() => { i.style.width = Math.round(f.v / max * 100) + '%'; });
+  });
+}
+function pintarJuego() {
+  const j = S.juego || { apodos: {}, tiempos: {} };
+  $$('#op-apodo .apo').forEach(b => { const on = b.dataset.k === S.apodo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $$('#op-tiempo .apo').forEach(b => { const on = b.dataset.k === S.tiempo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  if (S.apodo) {
+    $('#bar-apodo').classList.remove('oculto'); barras($('#bar-apodo'), CONFIG.apodos, j.apodos, S.apodo);
+    $('#consejo').textContent = `¡Entonces empieza tu saludo con «${CONFIG.apodos[S.apodo]}»!`;
+    $('#aviso-apodo').textContent = `Empieza con «${CONFIG.apodos[S.apodo]}».`;
+  }
+  if (S.tiempo) {
+    $('#bar-tiempo').classList.remove('oculto'); barras($('#bar-tiempo'), CONFIG.tiempos, j.tiempos, S.tiempo);
+    $('#reaccion').classList.remove('oculto'); $('#reaccion').textContent = CONFIG.reacciones[S.tiempo] || '';
+  }
+}
+function pintarPuntos(total) {
+  const p = $('#puntos'); p.innerHTML = '';
+  for (let i = 0; i < 40; i++) { const s = document.createElement('span'); if (i < total) s.className = 'lleno'; p.appendChild(s); }
+  $('#van').textContent = total ? `ya van ${total}` : 'sé de los primeros';
+}
+opciones($('#op-apodo'), CONFIG.apodos, 'apodo');
+opciones($('#op-tiempo'), CONFIG.tiempos, 'tiempo');
+pintarPuntos(0);
+leerJuego().then(j => { S.juego = j; pintarPuntos(j.total); pintarJuego(); }).catch(e => console.warn('juego', e));
+
+/* ---------- Cámara ---------- */
+const puedeGrabar = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+const formato = () => ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported?.(t)) || '';
+const apagar = () => { S.stream?.getTracks().forEach(t => t.stop()); S.stream = null; };
+
+function modo(m) { // lista | grabando | revisar
+  $('#a-lista').classList.toggle('oculto', m !== 'lista');
+  $('#a-grabando').classList.toggle('oculto', m !== 'grabando');
+  $('#a-revisar').classList.toggle('oculto', m !== 'revisar');
+  $('#vivo').classList.toggle('oculto', m === 'revisar');
+  $('#repro').classList.toggle('oculto', m !== 'revisar');
+  $('#guia').classList.toggle('oculto', m === 'revisar');
+  $('#aviso').classList.toggle('oculto', m !== 'lista');
+  $('#rec').classList.toggle('oculto', m !== 'grabando');
+  $('#anillo').classList.toggle('oculto', m !== 'grabando');
+  $('#b-volver').classList.toggle('oculto', m === 'grabando');
+}
+
+async function abrirCamara() {
+  if (!puedeGrabar()) {
+    $('#t-permiso').textContent = 'Este navegador no deja grabar';
+    $('#p-permiso').textContent = `Graba el video con la cámara de tu celular (máximo ${CONFIG.duracion} segundos) y súbelo aquí.`;
+    $('#b-reintentar-cam').classList.add('oculto');
+    return ir('s-permiso');
+  }
+  try {
+    S.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } }, audio: { echoCancellation: true, noiseSuppression: true } });
+    $('#vivo').srcObject = S.stream;
+    $('#seg').textContent = CONFIG.duracion; $('#arco').style.strokeDashoffset = 0;
+    modo('lista'); ir('s-camara');
+  } catch (e) {
+    const negado = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+    $('#t-permiso').textContent = negado ? 'Necesitamos tu cámara' : 'No pudimos abrir la cámara';
+    $('#p-permiso').textContent = negado ? 'Sin ese permiso no podemos grabar. Toca «Intentar de nuevo» y elige «Permitir».' : 'Puede que otra aplicación la esté usando. Ciérrala e intenta de nuevo, o sube un video que ya tengas.';
+    $('#b-reintentar-cam').classList.remove('oculto');
+    ir('s-permiso');
+  }
+}
+
+function empezar() {
+  const tipo = formato(); S.trozos = [];
+  try { S.rec = new MediaRecorder(S.stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 2_500_000 } : undefined); }
+  catch { S.rec = new MediaRecorder(S.stream); }
+  S.rec.ondataavailable = e => { if (e.data?.size) S.trozos.push(e.data); };
+  S.rec.onstop = alTerminar;
+  S.rec.start(1000);
+  const inicio = performance.now(), total = CONFIG.duracion * 1000;
+  modo('grabando'); $('#anuncio').textContent = 'Grabando';
+  S.t = setInterval(() => {
+    const pasado = performance.now() - inicio, quedan = Math.max(0, total - pasado);
+    S.dur = Math.min(CONFIG.duracion, Math.round(pasado / 1000));
+    $('#seg').textContent = Math.ceil(quedan / 1000);
+    $('#arco').style.strokeDashoffset = 276.5 * (pasado / total);
+    if (quedan <= 0) terminar();
+  }, 200);
+}
+function terminar() { clearInterval(S.t); if (S.rec && S.rec.state !== 'inactive') S.rec.stop(); }
+function alTerminar() {
+  const tipo = (S.rec?.mimeType || S.trozos[0]?.type || 'video/webm').split(';')[0];
+  S.blob = new Blob(S.trozos, { type: tipo }); S.ext = tipo.includes('mp4') ? 'mp4' : 'webm';
+  apagar(); revisar();
+}
+function revisar() {
+  if (S.url) URL.revokeObjectURL(S.url);
+  S.url = URL.createObjectURL(S.blob); $('#repro').src = S.url;
+  S.envio = null; // un video nuevo es un envío nuevo
+  modo('revisar'); ir('s-camara');
+}
+
+$('#archivo').addEventListener('change', async e => {
+  const f = e.target.files?.[0]; e.target.value = '';
+  if (!f) return;
+  if (!f.type.startsWith('video/')) return alert('Ese archivo no es un video. Elige un video, por favor.');
+  if (f.size > CONFIG.maxMB * 1024 * 1024) return alert(`El video es muy pesado (máximo ${CONFIG.maxMB} MB). Elige uno más corto.`);
+  const d = await new Promise(res => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => res(v.duration); v.onerror = () => res(NaN); v.src = URL.createObjectURL(f); });
+  if (isFinite(d) && d > CONFIG.duracion + 1) return alert(`El video dura ${Math.round(d)} segundos. Elige uno de máximo ${CONFIG.duracion}.`);
+  S.blob = f; S.dur = isFinite(d) ? Math.round(d) : 0;
+  const ext = (f.name.split('.').pop() || '').toLowerCase();
+  S.ext = /^[a-z0-9]{2,5}$/.test(ext) ? ext : (f.type.includes('webm') ? 'webm' : 'mp4');
+  revisar();
+});
+
+/* ---------- Enviar ---------- */
+function progreso(p) { const v = Math.round(p * 100); $('#prog').style.width = v + '%'; $('#pct').textContent = v + ' %'; }
+
+async function enviar() {
+  ir('s-enviando'); progreso(0); S.intentos++;
+  try {
+    const n = SIMULADO ? await enviarSimulado() : await enviarFirebase();
+    $('#globo-n').textContent = n; $('#tu-globo').textContent = `Tu globo es el nº ${n}`;
+    ir('s-listo');
+  } catch (e) { console.error(e); ir('s-error'); }
+}
+function enviarSimulado() {
+  return new Promise((res, rej) => {
+    let p = 0; const falla = params.get('fallo') === '1' && S.intentos === 1;
+    const t = setInterval(() => { p += .08; progreso(Math.min(p, 1)); if (falla && p >= .6) { clearInterval(t); rej(new Error('fallo simulado')); } if (p >= 1) { clearInterval(t); res((S.juego?.total || 0) + 1); } }, 180);
+  });
+}
+async function enviarFirebase() {
+  const { fs, st, db, storage } = await fb();
+  // Se reanuda donde quedó si un intento anterior falló a mitad de camino
+  if (!S.envio) { const ref = fs.doc(fs.collection(db, 'saludos')); S.envio = { ref, path: `saludos/${ref.id}.${S.ext}`, subido: false, guardado: false, contado: false }; }
+  const E = S.envio;
+  if (!E.subido) {
+    const tarea = st.uploadBytesResumable(st.ref(storage, E.path), S.blob, { contentType: S.blob.type || 'video/mp4' });
+    await new Promise((res, rej) => tarea.on('state_changed', s => progreso(.92 * s.bytesTransferred / s.totalBytes), rej, res));
+    E.subido = true;
+  }
+  if (!E.guardado) {
+    await fs.setDoc(E.ref, { path: E.path, tipo: S.blob.type || 'video/mp4', apodo: S.apodo || '', tiempo: S.tiempo || '', duracion: S.dur || 0, creado: fs.serverTimestamp(), visible: true });
+    E.guardado = true; progreso(.96);
+  }
+  const statsRef = fs.doc(db, 'stats', 'juego');
+  if (!E.contado) {
+    const d = { total: fs.increment(1) };
+    if (S.apodo) d.apodos = { [S.apodo]: fs.increment(1) };
+    if (S.tiempo) d.tiempos = { [S.tiempo]: fs.increment(1) };
+    await fs.setDoc(statsRef, d, { merge: true });
+    E.contado = true;
+  }
+  progreso(1);
+  try { return (await fs.getDoc(statsRef)).data().total; } catch { return (S.juego?.total || 0) + 1; }
+}
+
+/* ---------- Botones ---------- */
+$('#b-grabar').onclick = abrirCamara;
+$('#b-reintentar-cam').onclick = abrirCamara;
+$('#b-empezar').onclick = empezar;
+$('#b-terminar').onclick = terminar;
+$('#b-volver').onclick = () => { apagar(); $('#repro').pause(); ir('s-inicio'); };
+$('#b-regrabar').onclick = () => { $('#repro').pause(); abrirCamara(); };
+$('#b-enviar').onclick = () => { $('#repro').pause(); enviar(); };
+$('#b-reintentar').onclick = enviar;
+$('#b-vermivideo').onclick = () => { modo('revisar'); ir('s-camara'); };
+addEventListener('pagehide', apagar);
+</script>
+</body>
+</html>

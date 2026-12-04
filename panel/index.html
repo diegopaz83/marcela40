@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel de Diego — Marcela 40</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0908">
+<link rel="stylesheet" href="../css/estilo.css">
+<style>
+  .cuerpo{padding:18px 20px 40px;display:flex;flex-direction:column;gap:20px}
+  .stat{padding:14px 16px;border-radius:18px;background:var(--tarjeta);border:1px solid var(--borde)}
+  .stat b{display:block;font-family:var(--serif);font-style:italic;font-weight:800;font-size:40px;line-height:1}
+  .item{display:flex;gap:14px;padding:14px;border-radius:20px;background:var(--tarjeta);border:1px solid var(--borde)}
+  .mini{width:84px;height:140px;flex:none;border-radius:14px;border:1px solid var(--borde-2);background:#000;object-fit:cover}
+  .sw{position:relative;width:58px;height:34px;border-radius:99px;border:0;cursor:pointer;background:#3A3024;flex:none;transition:background .2s}
+  .sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#BFB4A3;transition:transform .2s,background .2s}
+  .sw.on{background:var(--oro-grad)}
+  .sw.on::after{transform:translateX(24px);background:#140F0A}
+  .borrar{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--vino);background:transparent;color:#F2A7B1;font:500 16px var(--sans);cursor:pointer}
+  .modal{position:fixed;inset:0;background:rgba(5,4,3,.88);display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
+  .modal.on{display:flex}
+</style>
+</head>
+<body>
+<main class="app cuerpo">
+  <div class="masthead"><span class="marca" style="font-size:20px">MARCELA <i class="gold">40</i></span><span class="kicker" style="font-size:11px">Panel de Diego</span></div>
+  <div class="regla"></div>
+
+  <section class="pantalla" id="s-entrar" style="flex-direction:column;gap:16px">
+    <h1 style="font-size:34px">Panel privado</h1>
+    <p>Entra con tu cuenta de Google para revisar los saludos.</p>
+    <button class="btn-oro" id="b-entrar">Entrar con Google</button>
+    <p class="suave oculto" id="sin-acceso">Esta cuenta no tiene acceso al panel. <button class="enlace" id="b-salir2">Usar otra cuenta</button></p>
+  </section>
+
+  <section class="pantalla" id="s-panel" style="flex-direction:column;gap:20px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h1 style="font-size:34px">Saludos recibidos</h1>
+      <div class="suave" style="font-size:16px">Solo tú ves esta página. Elige cuáles salen en la pared.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <div class="stat"><b class="gold" id="n-total">0</b><span class="suave" style="font-size:14px">recibidos</span></div>
+      <div class="stat"><b class="gold" id="n-pared">0</b><span class="suave" style="font-size:14px">en la pared</span></div>
+    </div>
+    <div id="items" style="display:flex;flex-direction:column;gap:14px"></div>
+    <p class="suave centro" id="vacio" style="font-size:15px"></p>
+    <a class="btn-linea" href="../globos/">Ver la pared como Marcela</a>
+    <button class="enlace" id="b-salir">Cerrar sesión</button>
+  </section>
+</main>
+
+<div class="modal" id="confirmar" role="dialog" aria-modal="true" aria-labelledby="c-t">
+  <div style="width:100%;max-width:420px;padding:24px;border-radius:24px;background:#16110D;border:1px solid var(--vino);display:flex;flex-direction:column;gap:14px">
+    <div id="c-t" style="font-family:var(--serif);font-weight:700;font-size:26px;color:var(--crema)"></div>
+    <div style="font-size:17px;color:var(--texto-2)">Se elimina el video y se descuenta del juego y del contador de globos. No se puede deshacer.</div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn-linea" id="c-no" style="flex:1;width:auto;min-height:56px;font-size:18px">Cancelar</button>
+      <button id="c-si" style="flex:1;min-height:56px;border-radius:16px;border:0;background:var(--vino);color:#fff;font:600 18px var(--sans);cursor:pointer">Sí, borrar</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { CONFIG } from '../config.js';
+import { $, $$, SIMULADO, fb, sesion } from '../js/comun.js';
+
+let lista = [], aBorrar = null;
+const ir = id => $$('.pantalla').forEach(p => p.classList.toggle('on', p.id === id));
+const fecha = ts => ts?.toDate ? ts.toDate().toLocaleString('es-CO', { weekday: 'short', hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' }) : '';
+
+async function cargar() {
+  if (SIMULADO) {
+    lista = [
+      { id: 'a', n: 1, apodo: 'Jenny', tiempo: 'toda_la_vida', duracion: 38, visible: true, cuando: 'Hoy, 7:12 p. m.' },
+      { id: 'b', n: 2, apodo: 'Marzo', tiempo: 'mas_de_10', duracion: 29, visible: true, cuando: 'Hoy, 7:40 p. m.' },
+      { id: 'c', n: 3, apodo: '', tiempo: 'poquito', duracion: 12, visible: false, cuando: 'Hoy, 8:05 p. m.' },
+    ];
+  } else {
+    const { fs, st, db, storage } = await fb();
+    const snap = await fs.getDocs(fs.collection(db, 'saludos'));
+    const docs = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.creado?.seconds || 0) - (b.creado?.seconds || 0));
+    lista = await Promise.all(docs.map(async (d, i) => ({ ...d, n: i + 1, cuando: fecha(d.creado), url: await st.getDownloadURL(st.ref(storage, d.path)).catch(() => null) })));
+  }
+  pintar();
+}
+
+function pintar() {
+  $('#n-total').textContent = lista.length;
+  $('#n-pared').textContent = lista.filter(s => s.visible).length;
+  $('#vacio').textContent = lista.length ? '' : 'Todavía no ha llegado ningún saludo.';
+  const cont = $('#items'); cont.innerHTML = '';
+  lista.slice().reverse().forEach(s => {
+    const el = document.createElement('div'); el.className = 'item';
+    el.innerHTML = `
+      ${s.url ? '<video class="mini" controls playsinline preload="metadata"></video>' : '<div class="mini" style="display:flex;align-items:center;justify-content:center;color:#8E8474;font-size:13px">Sin video</div>'}
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;gap:8px"><b class="t" style="font-family:var(--serif);font-size:20px;color:var(--crema)"></b><span class="d" style="font-size:13px;color:var(--gris-2)"></span></div>
+        <div class="a" style="font-size:15px;color:var(--texto-2)"></div>
+        <div class="c" style="font-size:13px;color:var(--gris-2)"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:10px"><button class="sw" aria-label="Mostrar en la pared"></button><span class="e" style="font-size:14px;color:var(--gris)"></span></div>
+          <button class="borrar">Borrar</button>
+        </div>
+      </div>`;
+    if (s.url) el.querySelector('video').src = s.url;
+    el.querySelector('.t').textContent = `Saludo nº ${s.n}`;
+    el.querySelector('.d').textContent = s.duracion ? `0:${String(s.duracion).padStart(2, '0')}` : '';
+    const ap = s.apodo ? `Le dice ${CONFIG.apodos[s.apodo] || s.apodo}` : 'Sin apodo';
+    el.querySelector('.a').textContent = `${ap}${s.tiempo ? ' · ' + (CONFIG.tiempos[s.tiempo] || s.tiempo) : ''}`;
+    el.querySelector('.c').textContent = s.cuando || '';
+    const sw = el.querySelector('.sw');
+    sw.classList.toggle('on', !!s.visible); sw.setAttribute('aria-pressed', !!s.visible);
+    el.querySelector('.e').textContent = s.visible ? 'En la pared' : 'Oculto';
+    sw.onclick = () => alternar(s);
+    el.querySelector('.borrar').onclick = () => { aBorrar = s; $('#c-t').textContent = `¿Borrar el saludo nº ${s.n}?`; $('#confirmar').classList.add('on'); $('#c-no').focus(); };
+    cont.appendChild(el);
+  });
+}
+
+async function alternar(s) {
+  const nuevo = !s.visible;
+  try {
+    if (!SIMULADO) { const { fs, db } = await fb(); await fs.updateDoc(fs.doc(db, 'saludos', s.id), { visible: nuevo }); }
+    s.visible = nuevo; pintar();
+  } catch (e) { alert('No se pudo cambiar: ' + e.message); }
+}
+
+async function borrar(s) {
+  try {
+    if (!SIMULADO) {
+      const { fs, st, db, storage } = await fb();
+      await st.deleteObject(st.ref(storage, s.path)).catch(e => { if (e.code !== 'storage/object-not-found') throw e; });
+      await fs.deleteDoc(fs.doc(db, 'saludos', s.id));
+      const d = { total: fs.increment(-1) };
+      if (s.apodo) d.apodos = { [s.apodo]: fs.increment(-1) };
+      if (s.tiempo) d.tiempos = { [s.tiempo]: fs.increment(-1) };
+      await fs.setDoc(fs.doc(db, 'stats', 'juego'), d, { merge: true });
+    }
+    lista = lista.filter(x => x.id !== s.id).map((x, i) => ({ ...x, n: i + 1 }));
+    pintar();
+  } catch (e) { alert('No se pudo borrar: ' + e.message); }
+}
+const cerrarConfirmar = () => { $('#confirmar').classList.remove('on'); aBorrar = null; };
+$('#c-no').onclick = cerrarConfirmar;
+$('#c-si').onclick = async () => { const s = aBorrar; cerrarConfirmar(); if (s) await borrar(s); };
+
+const s = await sesion(async u => {
+  if (!u) { ir('s-entrar'); return; }
+  try { await cargar(); ir('s-panel'); }
+  catch (e) { console.error(e); ir('s-entrar'); $('#sin-acceso').classList.remove('oculto'); }
+});
+$('#b-entrar').onclick = () => s.entrar().catch(e => alert('No se pudo entrar: ' + e.message));
+$('#b-salir').onclick = () => s.salir();
+$('#b-salir2').onclick = () => s.salir();
+</script>
+</body>
+</html>

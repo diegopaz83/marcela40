@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>40 saludos para ti</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0908">
+<link rel="stylesheet" href="../css/estilo.css">
+<style>
+  .app{max-width:900px}
+  .hero{height:380px}
+  .hero > *{position:absolute}
+  .cuarenta{top:44px;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;font-weight:800;font-size:250px;line-height:1;letter-spacing:-.05em;opacity:.9}
+  .titulo{bottom:22px;left:0;right:0;text-align:center;font-family:var(--script);font-weight:400;font-size:48px;line-height:1;color:#F6E3AE;text-shadow:0 0 16px rgba(217,178,95,.7),0 3px 8px rgba(0,0,0,.95)}
+  .cuerpo{padding:22px 20px 40px;display:flex;flex-direction:column;gap:20px;max-width:560px;margin:0 auto}
+  .tabs{display:flex;gap:6px;padding:5px;border-radius:999px;border:1px solid var(--borde)}
+  .tab{flex:1;min-height:48px;border-radius:999px;border:0;font:500 17px var(--sans);cursor:pointer;background:transparent;color:var(--gris)}
+  .tab.on{background:var(--oro-claro);color:#140F0A}
+  .pared{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:14px;justify-items:center}
+  .celda{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .celda .globo{width:58px;height:68px;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .celda:nth-child(3n) .globo{animation-delay:-1.5s}.celda:nth-child(3n+1) .globo{animation-delay:-3s}
+  .celda .vacio{width:58px;height:68px;border-radius:50% 50% 47% 47%;border:1px dashed var(--borde-2)}
+  .celda small{font-size:11px;color:var(--gris-2);min-height:14px;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fila{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 16px;border-radius:16px;border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);font:500 18px var(--sans);cursor:pointer;text-align:left;width:100%}
+  .modal{position:fixed;inset:0;background:rgba(5,4,3,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;z-index:10}
+  .modal.on{display:flex}
+  .modal video{width:min(92vw,420px);max-height:68svh;border-radius:20px;border:1px solid var(--oro);background:#000}
+  .placeholder{width:250px;aspect-ratio:9/16;border-radius:22px;border:1px solid var(--oro);background:radial-gradient(ellipse at 50% 40%,#2A2016,#0B0908);display:flex;align-items:center;justify-content:center;color:var(--gris)}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="escena hero">
+    <div class="masthead" style="top:18px;left:20px;right:20px"><span class="marca">MARCELA <i class="gold">40</i></span><span class="kicker" style="font-size:11px">Solo para ti</span></div>
+    <div class="cuarenta gold" aria-hidden="true">40</div>
+    <div class="bailando" id="baile" role="img" aria-label="Marcela bailando" style="bottom:0;left:50%;transform:translateX(-50%);width:170px;height:284px"></div>
+    <h1 class="titulo">40 saludos para ti</h1>
+  </section>
+
+  <!-- Entrar -->
+  <section class="cuerpo pantalla" id="s-entrar" style="flex-direction:column">
+    <p class="centro" style="font-size:19px">Esta pared es privada. Entra con tu cuenta de Google para ver los saludos.</p>
+    <button class="btn-oro" id="b-entrar">Entrar con Google</button>
+    <p class="centro suave oculto" id="sin-acceso" style="font-size:16px">Esta cuenta no tiene acceso. <button class="enlace" id="b-salir">Usar otra cuenta</button></p>
+  </section>
+
+  <!-- Pared -->
+  <section class="cuerpo pantalla" id="s-pared" style="flex-direction:column">
+    <p class="centro" style="font-size:18px;color:var(--texto-2)">Cada globo guarda un saludo. Toca uno para verlo.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab on" id="t-globos" role="tab" aria-selected="true">Globos</button>
+      <button class="tab" id="t-lista" role="tab" aria-selected="false">Lista</button>
+    </div>
+    <button class="btn-oro" id="b-todos" style="min-height:60px;font-size:19px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="#140F0A"/></svg>Ver todos seguidos</button>
+    <div class="pared" id="pared"></div>
+    <div class="oculto" id="lista" style="display:flex;flex-direction:column;gap:10px"></div>
+    <p class="centro suave" id="vacio-msg" style="font-size:15px"></p>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Saludo">
+  <div class="kicker" id="m-pos"></div>
+  <video id="m-video" controls playsinline></video>
+  <div class="placeholder oculto" id="m-ph">Video de muestra</div>
+  <div id="m-nombre" style="font-family:var(--serif);font-style:italic;font-size:22px;color:var(--crema)"></div>
+  <div style="display:flex;gap:12px;width:100%;max-width:320px">
+    <button class="btn-linea" id="m-cerrar" style="flex:1;width:auto;min-height:56px;font-size:18px">Cerrar</button>
+    <button class="btn-oro" id="m-sig" style="flex:1;width:auto;min-height:56px;font-size:18px">Siguiente</button>
+  </div>
+</div>
+
+<script type="module">
+import { CONFIG } from '../config.js';
+import { $, $$, SIMULADO, bailar, fb, sesion, tipoGlobo } from '../js/comun.js';
+
+bailar($('#baile'));
+let saludos = [], actual = -1, seguido = false;
+const ir = id => $$('.pantalla').forEach(p => p.classList.toggle('on', p.id === id));
+
+const etiqueta = s => s.apodo ? `Le dice ${CONFIG.apodos[s.apodo] || s.apodo}` : `Saludo ${s.n}`;
+
+async function cargar() {
+  if (SIMULADO) {
+    const ap = Object.keys(CONFIG.apodos);
+    saludos = Array.from({ length: 12 }, (_, i) => ({ n: i + 1, apodo: ap[i % 4], url: null }));
+  } else {
+    const { fs, st, db, storage } = await fb();
+    const snap = await fs.getDocs(fs.query(fs.collection(db, 'saludos'), fs.where('visible', '==', true)));
+    const docs = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.creado?.seconds || 0) - (b.creado?.seconds || 0));
+    saludos = await Promise.all(docs.map(async (d, i) => ({ ...d, n: i + 1, url: await st.getDownloadURL(st.ref(storage, d.path)).catch(() => null) })));
+  }
+  pintar();
+}
+
+function pintar() {
+  const pared = $('#pared'); pared.innerHTML = '';
+  const total = Math.max(40, saludos.length);
+  for (let i = 0; i < total; i++) {
+    const c = document.createElement('div'); c.className = 'celda';
+    const s = saludos[i];
+    if (s) {
+      c.innerHTML = `<button class="globo flota ${tipoGlobo(i)}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FFF8E6" opacity=".9"/></svg></button><small></small>`;
+      c.querySelector('button').setAttribute('aria-label', `Ver saludo ${s.n}`);
+      c.querySelector('button').onclick = () => abrir(i, false);
+      c.querySelector('small').textContent = CONFIG.apodos[s.apodo] || '';
+    } else c.innerHTML = `<span class="vacio" aria-hidden="true"></span><small></small>`;
+    pared.appendChild(c);
+  }
+  const lista = $('#lista'); lista.innerHTML = '';
+  saludos.forEach((s, i) => {
+    const b = document.createElement('button'); b.className = 'fila';
+    b.innerHTML = `<span class="globo ${tipoGlobo(i)}" style="width:30px;height:36px;flex:none" aria-hidden="true"></span><span style="flex:1"></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#D9B25F"/></svg>`;
+    b.children[1].textContent = `Saludo ${s.n} · ${etiqueta(s)}`;
+    b.onclick = () => abrir(i, false);
+    lista.appendChild(b);
+  });
+  $('#b-todos').disabled = !saludos.length;
+  $('#vacio-msg').textContent = saludos.length ? '' : 'Todavía no hay saludos en la pared.';
+}
+
+function abrir(i, enSerie) {
+  actual = i; seguido = enSerie;
+  const s = saludos[i], v = $('#m-video');
+  $('#m-pos').textContent = `${i + 1} DE ${saludos.length}`;
+  $('#m-nombre').textContent = etiqueta(s);
+  $('#m-ph').classList.toggle('oculto', !!s.url); v.classList.toggle('oculto', !s.url);
+  if (s.url) { v.src = s.url; v.play().catch(() => {}); } else { v.removeAttribute('src'); }
+  $('#modal').classList.add('on');
+  $('#m-sig').textContent = i < saludos.length - 1 ? 'Siguiente' : 'Volver a empezar';
+}
+function cerrar() { const v = $('#m-video'); v.pause(); v.removeAttribute('src'); v.load(); $('#modal').classList.remove('on'); seguido = false; }
+$('#m-cerrar').onclick = cerrar;
+$('#m-sig').onclick = () => abrir((actual + 1) % saludos.length, seguido);
+$('#m-video').addEventListener('ended', () => { if (seguido && actual < saludos.length - 1) abrir(actual + 1, true); });
+$('#b-todos').onclick = () => saludos.length && abrir(0, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal').classList.contains('on')) cerrar(); });
+
+function vista(v) {
+  $('#t-globos').classList.toggle('on', v === 'g'); $('#t-globos').setAttribute('aria-selected', v === 'g');
+  $('#t-lista').classList.toggle('on', v === 'l'); $('#t-lista').setAttribute('aria-selected', v === 'l');
+  $('#pared').classList.toggle('oculto', v !== 'g'); $('#lista').classList.toggle('oculto', v !== 'l');
+}
+$('#t-globos').onclick = () => vista('g');
+$('#t-lista').onclick = () => vista('l');
+vista('g');
+
+const s = await sesion(async u => {
+  if (!u) { ir('s-entrar'); $('#sin-acceso').classList.add('oculto'); return; }
+  try { await cargar(); ir('s-pared'); }
+  catch (e) { console.error(e); ir('s-entrar'); $('#sin-acceso').classList.remove('oculto'); }
+});
+$('#b-entrar').onclick = () => s.entrar().catch(e => alert('No se pudo entrar: ' + e.message));
+$('#b-salir').onclick = () => s.salir();
+</script>
+</body>
+</html>

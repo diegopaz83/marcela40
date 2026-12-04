@@ -1,0 +1,22 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ⚠️ Los mismos dos correos que en firestore.rules
+    function correo() {
+      return request.auth != null && request.auth.token.email_verified == true
+        ? request.auth.token.email : '';
+    }
+    function esDiego()   { return correo() in ['diegopaz83@gmail.com']; }
+    function esMarcela() { return correo() in ['CORREO_DE_MARCELA@gmail.com']; }
+
+    match /saludos/{archivo} {
+      // Cualquiera sube un video nuevo (sin cuenta); no se puede sobrescribir
+      allow create: if request.resource.size < 60 * 1024 * 1024
+                    && request.resource.contentType.matches('video/.*');
+      // Solo Diego y Marcela pueden ver; solo Diego puede borrar
+      allow read: if esDiego() || esMarcela();
+      allow delete: if esDiego();
+    }
+  }
+}

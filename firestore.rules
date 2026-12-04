@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ⚠️ Cambia estos dos correos por los reales (Gmail con el que entras a Google)
+    function correo() {
+      return request.auth != null && request.auth.token.email_verified == true
+        ? request.auth.token.email : '';
+    }
+    function esDiego()   { return correo() in ['diegopaz83@gmail.com']; }
+    function esMarcela() { return correo() in ['CORREO_DE_MARCELA@gmail.com']; }
+
+    // Cada saludo: cualquiera puede CREAR uno (sin cuenta), nadie más lo puede leer
+    match /saludos/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['path','tipo','apodo','tiempo','duracion','creado','visible'])
+        && request.resource.data.path is string
+        && request.resource.data.path.matches('saludos/' + id + '[.][a-z0-9]{2,5}')
+        && request.resource.data.tipo is string && request.resource.data.tipo.size() < 60
+        && request.resource.data.apodo is string && request.resource.data.apodo.size() < 30
+        && request.resource.data.tiempo is string && request.resource.data.tiempo.size() < 30
+        && request.resource.data.duracion is int && request.resource.data.duracion <= 60
+        && request.resource.data.visible == true
+        && request.resource.data.creado == request.time;
+      allow read: if esDiego() || (esMarcela() && resource.data.visible == true);
+      allow update, delete: if esDiego();
+    }
+
+    // Conteo del juego: todos lo ven; un saludo nuevo solo puede sumar 1
+    match /stats/juego {
+      allow read: if true;
+      allow create: if esDiego() || (request.resource.data.total == 1
+        && request.resource.data.keys().hasOnly(['total','apodos','tiempos']));
+      allow update: if esDiego() || (request.resource.data.total == resource.data.total + 1
+        && request.resource.data.keys().hasOnly(['total','apodos','tiempos']));
+      allow delete: if esDiego();
+    }
+  }
+}
