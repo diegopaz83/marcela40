@@ -20,6 +20,8 @@
   .borrar{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--vino);background:transparent;color:#F2A7B1;font:500 16px var(--sans);cursor:pointer}
   .modal{position:fixed;inset:0;background:rgba(5,4,3,.88);display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
   .modal.on{display:flex}
+  #ver{flex-direction:column;gap:16px;background:rgba(5,4,3,.94);padding:20px}
+  #ver video{width:min(92vw,420px);max-height:78svh;border-radius:20px;border:1px solid var(--oro);background:#000}
 </style>
 </head>
 <body>
@@ -49,6 +51,11 @@
     <button class="enlace" id="b-salir">Cerrar sesión</button>
   </section>
 </main>
+
+<div class="modal" id="ver" role="dialog" aria-modal="true" aria-label="Saludo">
+  <video id="v-video" controls playsinline></video>
+  <button class="btn-linea" id="v-cerrar" style="width:min(92vw,420px);min-height:56px;font-size:18px">Cerrar</button>
+</div>
 
 <div class="modal" id="confirmar" role="dialog" aria-modal="true" aria-labelledby="c-t">
   <div style="width:100%;max-width:420px;padding:24px;border-radius:24px;background:#16110D;border:1px solid var(--vino);display:flex;flex-direction:column;gap:14px">
@@ -105,13 +112,7 @@ function pintar() {
       </div>`;
     if (s.url) {
       const v = el.querySelector('video'); v.src = s.url;
-      v.onclick = () => {
-        v.controls = true; v.play().catch(() => {});
-        if (v.webkitEnterFullscreen && !v.requestFullscreen) v.webkitEnterFullscreen();
-        else v.requestFullscreen?.().catch(() => {});
-      };
-      const fuera = () => { if (!document.fullscreenElement && !v.webkitDisplayingFullscreen) { v.pause(); v.controls = false; } };
-      v.addEventListener('fullscreenchange', fuera); v.addEventListener('webkitendfullscreen', fuera);
+      v.onclick = () => { const m = $('#v-video'); m.src = s.url; $('#ver').classList.add('on'); m.play().catch(() => {}); };
     }
     el.querySelector('.t').textContent = `Saludo nº ${s.n}`;
     el.querySelector('.d').textContent = s.duracion ? `0:${String(s.duracion).padStart(2, '0')}` : '';
@@ -150,6 +151,9 @@ async function borrar(s) {
     pintar();
   } catch (e) { alert('No se pudo borrar: ' + e.message); }
 }
+const cerrarVer = () => { const m = $('#v-video'); m.pause(); m.removeAttribute('src'); m.load(); $('#ver').classList.remove('on'); };
+$('#v-cerrar').onclick = cerrarVer;
+$('#ver').onclick = e => { if (e.target.id === 'ver') cerrarVer(); };
 const cerrarConfirmar = () => { $('#confirmar').classList.remove('on'); aBorrar = null; };
 $('#c-no').onclick = cerrarConfirmar;
 $('#c-si').onclick = async () => { const s = aBorrar; cerrarConfirmar(); if (s) await borrar(s); };
