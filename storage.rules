@@ -12,7 +12,8 @@ service firebase.storage {
 
     match /saludos/{archivo} {
       // Cualquiera sube un video nuevo (sin cuenta); no se puede sobrescribir
-      allow create: if request.resource.size < 60 * 1024 * 1024
+      allow create: if resource == null
+                    && request.resource.size < 60 * 1024 * 1024
                     && request.resource.contentType.matches('video/.*');
       // Solo Diego y Marcela pueden ver; solo Diego puede borrar
       allow read: if esDiego() || esMarcela();
