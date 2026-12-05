@@ -45,7 +45,15 @@
       <div class="stat"><b class="gold" id="n-total">0</b><span class="suave" style="font-size:14px">recibidos</span></div>
       <div class="stat"><b class="gold" id="n-pared">0</b><span class="suave" style="font-size:14px">en la pared</span></div>
     </div>
-    <div id="items" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span class="kicker">Accesos directos</span>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        <a class="btn-linea" href="../" target="_blank" rel="noopener" style="min-height:52px;font-size:16px;border-radius:16px">Invitación</a>
+        <a class="btn-linea" href="../saludo/" target="_blank" rel="noopener" style="min-height:52px;font-size:16px;border-radius:16px">Saludo</a>
+        <a class="btn-linea" href="../globos/" target="_blank" rel="noopener" style="min-height:52px;font-size:16px;border-radius:16px">Globos</a>
+      </div>
+    </div>
+    <div id="items"style="display:flex;flex-direction:column;gap:14px"></div>
     <p class="suave centro" id="vacio" style="font-size:15px"></p>
     <a class="btn-linea" href="../globos/">Ver la pared como Marcela</a>
     <button class="enlace" id="b-salir">Cerrar sesión</button>
