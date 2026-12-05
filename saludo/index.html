@@ -34,8 +34,11 @@
   #t-apodo.ido{opacity:0;max-height:0;padding:0;border:0;margin:0}
   #b-empezar{animation:late 1.6s ease-in-out infinite}
   @keyframes late{50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(230,207,151,.18)}}
+  .anillo.medio circle#arco{stroke:#F2C94C}
   .anillo.fin circle#arco{stroke:#E0645A}
   .anillo.fin b{color:#FFD9D4;animation:late 1s ease-in-out infinite}
+  .marco.fin{animation:borde-rojo 1s ease-in-out infinite}
+  @keyframes borde-rojo{50%{box-shadow:0 0 0 3px #E0645A,0 0 0 7px #120E0B,0 0 24px 6px rgba(224,100,90,.55)}}
   .anillo b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:800;font-size:46px;color:#FFF8E6;text-shadow:0 2px 8px rgba(0,0,0,.6)}
   .acciones{display:flex;flex-direction:column;gap:10px}
   .icono{width:112px;height:112px;border-radius:50%;border:1px solid var(--oro);display:flex;align-items:center;justify-content:center;background:rgba(217,178,95,.08)}
@@ -65,15 +68,16 @@
     <h1 style="font-size:31px;line-height:1.15">Regálame 40 segundos de tu tiempo para desearle feliz cumpleaños a <span class="gold script" style="font-size:44px">Marcela</span></h1>
 
     <form class="tarjeta" id="paso-nombre" style="display:flex;flex-direction:column;gap:14px" autocomplete="on">
-      <label for="nombre" style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo te llamas?</label>
-      <input id="nombre" name="name" autocomplete="name" maxlength="40" enterkeyhint="next" placeholder="Tu nombre, ej. Tía Lucy" style="min-height:58px;border-radius:16px;border:1px solid var(--oro);background:transparent;color:var(--crema);font:500 19px var(--sans);padding:0 16px">
+      <label for="nombre" style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo te conoce Marcela?</label>
+      <input id="nombre" name="name" autocomplete="name" maxlength="40" enterkeyhint="next" style="min-height:58px;border-radius:16px;border:1px solid var(--oro);background:transparent;color:var(--crema);font:500 19px var(--sans);padding:0 16px">
+      <div class="suave" style="font-size:16px;margin-top:-4px">Por ejemplo: <b style="color:var(--oro-claro)">La tía Gladys</b></div>
       <button class="btn-oro" id="b-siguiente" type="submit">Siguiente</button>
     </form>
 
     <div id="paso-saludo" class="oculto" style="display:flex;flex-direction:column;gap:inherit">
-    <div style="display:flex;flex-direction:column;gap:4px">
-      <div style="font-size:24px;font-weight:600;color:var(--oro-claro)">Hola, <span id="hola"></span></div>
-      <button class="enlace" id="b-cambiar" type="button" style="align-self:flex-start;padding:0;font-size:15px">¿No eres <span id="no-eres"></span>? Cambiar</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div style="font-size:24px;font-weight:600;color:var(--oro-claro);overflow-wrap:anywhere">Hola, <span id="hola"></span></div>
+      <button class="btn-linea" id="b-cambiar" type="button" style="width:auto;flex:none;min-height:44px;padding:0 14px;font-size:15px;border-radius:14px;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Cambiar nombre</button>
     </div>
     <div class="tarjeta" id="t-apodo" style="display:flex;flex-direction:column;gap:16px">
       <div style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo le dices tú?</div>
@@ -249,7 +253,7 @@ const guardado = (() => { try { return localStorage.getItem('m40-nombre') || '';
 function conNombre(n) {
   S.nombre = n.trim().replace(/\s+/g, ' ').slice(0, 40);
   try { localStorage.setItem('m40-nombre', S.nombre); } catch {}
-  $('#hola').textContent = S.nombre; $('#no-eres').textContent = S.nombre;
+  $('#hola').textContent = S.nombre;
   $('#paso-nombre').classList.add('oculto'); $('#paso-saludo').classList.remove('oculto');
 }
 $('#paso-nombre').onsubmit = e => {
@@ -310,19 +314,20 @@ function empezar() {
   S.rec.onstop = alTerminar;
   S.rec.start(1000);
   const inicio = performance.now(), total = CONFIG.duracion * 1000;
-  S.fin = false; $('#anillo').classList.remove('fin'); $('#t-grabando').textContent = '¿Ya terminaste? Toca «Terminar».'; $('#t-grabando').style.cssText = 'font-size:16px';
+  S.fase = 0; $('#anillo').classList.remove('medio', 'fin'); $('#marco').classList.remove('fin'); $('#t-grabando').textContent = '¿Ya terminaste? Toca «Terminar».'; $('#t-grabando').style.cssText = 'font-size:16px';
   modo('grabando'); $('#anuncio').textContent = 'Grabando';
   S.t = setInterval(() => {
     const pasado = performance.now() - inicio, quedan = Math.max(0, total - pasado);
     S.dur = Math.min(CONFIG.duracion, Math.round(pasado / 1000));
     const seg = Math.ceil(quedan / 1000);
     $('#seg').textContent = seg;
-    if (seg <= 5 && !S.fin) { S.fin = true; $('#anillo').classList.add('fin'); $('#t-grabando').textContent = '¡Despídete! Quedan 5 segundos.'; $('#t-grabando').style.cssText = 'font-size:20px;font-weight:600;color:#FFD9D4'; navigator.vibrate?.([200, 100, 200]); }
+    if (seg <= 20 && S.fase < 1) { S.fase = 1; $('#anillo').classList.add('medio'); $('#t-grabando').textContent = 'Ya vas por la mitad.'; $('#t-grabando').style.cssText = 'font-size:18px;font-weight:600;color:#F2C94C'; navigator.vibrate?.(120); }
+    if (seg <= 10 && S.fase < 2) { S.fase = 2; $('#anillo').classList.replace('medio', 'fin'); $('#marco').classList.add('fin'); $('#t-grabando').textContent = '¡Despídete! Ya casi se acaba.'; $('#t-grabando').style.cssText = 'font-size:20px;font-weight:700;color:#FFD9D4'; navigator.vibrate?.([200, 100, 200]); }
     $('#arco').style.strokeDashoffset = 276.5 * (pasado / total);
     if (quedan <= 0) terminar();
   }, 200);
 }
-function terminar() { clearInterval(S.t); if (S.rec && S.rec.state !== 'inactive') S.rec.stop(); }
+function terminar() { clearInterval(S.t); $('#marco').classList.remove('fin'); if (S.rec && S.rec.state !== 'inactive') S.rec.stop(); }
 function alTerminar() {
   const tipo = (S.rec?.mimeType || S.trozos[0]?.type || 'video/webm').split(';')[0];
   S.blob = new Blob(S.trozos, { type: tipo }); S.ext = tipo.includes('mp4') ? 'mp4' : 'webm';
