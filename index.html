@@ -93,14 +93,6 @@
     </div>
 
     <div class="tarjeta" style="display:flex;flex-direction:column;gap:18px;margin-top:6px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-        <div style="font-size:19px;font-weight:500">¿Cuántos van?</div>
-        <div class="contador">
-          <button id="menos" aria-label="Uno menos">−</button>
-          <output id="personas" aria-live="polite">2</output>
-          <button id="mas" aria-label="Uno más">+</button>
-        </div>
-      </div>
       <a id="wa" class="btn-oro" target="_blank" rel="noopener">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#140F0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg>
         Confirmar por WhatsApp
@@ -139,15 +131,7 @@ if (CONFIG.mapa) { mapa.href = CONFIG.mapa; }
 else { mapa.removeAttribute('href'); mapa.setAttribute('aria-disabled', 'true'); mapa.textContent = 'Mapa disponible pronto'; mapa.style.opacity = '.55'; mapa.style.borderColor = '#4A3F31'; mapa.style.color = '#BFB4A3'; }
 
 // Confirmar por WhatsApp
-let personas = 2;
-function pintar() {
-  $('#personas').textContent = personas;
-  const msg = `¡Hola, ${CONFIG.organizador}! Te confirmo que voy al cumpleaños de ${CONFIG.festejada}. Somos ${personas} ${personas === 1 ? 'persona' : 'personas'}.`;
-  $('#wa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-}
-$('#menos').onclick = () => { personas = Math.max(1, personas - 1); pintar(); };
-$('#mas').onclick = () => { personas = Math.min(20, personas + 1); pintar(); };
-pintar();
+$('#wa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`¡Hola, ${CONFIG.organizador}! Te confirmo que voy al cumpleaños de ${CONFIG.festejada}.`)}`;
 </script>
 </body>
 </html>
