@@ -64,6 +64,17 @@
   <section class="cuerpo">
     <h1 style="font-size:31px;line-height:1.15">Regálame 40 segundos de tu tiempo para desearle feliz cumpleaños a <span class="gold script" style="font-size:44px">Marcela</span></h1>
 
+    <form class="tarjeta" id="paso-nombre" style="display:flex;flex-direction:column;gap:14px" autocomplete="on">
+      <label for="nombre" style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo te llamas?</label>
+      <input id="nombre" name="name" autocomplete="name" maxlength="40" enterkeyhint="next" placeholder="Tu nombre, ej. Tía Lucy" style="min-height:58px;border-radius:16px;border:1px solid var(--oro);background:transparent;color:var(--crema);font:500 19px var(--sans);padding:0 16px">
+      <button class="btn-oro" id="b-siguiente" type="submit">Siguiente</button>
+    </form>
+
+    <div id="paso-saludo" class="oculto" style="display:flex;flex-direction:column;gap:inherit">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div style="font-size:24px;font-weight:600;color:var(--oro-claro)">Hola, <span id="hola"></span></div>
+      <button class="enlace" id="b-cambiar" type="button" style="align-self:flex-start;padding:0;font-size:15px">¿No eres <span id="no-eres"></span>? Cambiar</button>
+    </div>
     <div class="tarjeta" id="t-apodo" style="display:flex;flex-direction:column;gap:16px">
       <div style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo le dices tú?</div>
       <div class="opciones" id="op-apodo"></div>
@@ -76,6 +87,7 @@
     </button>
     <div class="suave centro" style="font-size:15px;margin-top:-6px">Tu celular te pedirá permiso para usar la cámara: toca «Permitir».</div>
     <button class="enlace" data-subir>¿Prefieres subir un video que ya tienes?</button>
+    </div>
 
     <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
       <div class="puntos" id="puntos" aria-hidden="true"></div>
@@ -178,7 +190,7 @@ rellenar();
 bailar($('#baile'));
 confeti($('#confeti'), 10);
 
-const S = { stream: null, rec: null, trozos: [], blob: null, url: null, ext: 'mp4', dur: 0, t: null, apodo: '', tiempo: '', juego: null, envio: null, intentos: 0 };
+const S = { stream: null, rec: null, trozos: [], blob: null, url: null, ext: 'mp4', dur: 0, t: null, apodo: '', tiempo: '', nombre: '', juego: null, envio: null, intentos: 0 };
 
 function ir(id) {
   $$('.pantalla').forEach(p => p.classList.toggle('on', p.id === id));
@@ -231,6 +243,24 @@ function pintarPuntos(total) {
 }
 opciones($('#op-apodo'), CONFIG.apodos, 'apodo');
 pintarPuntos(0);
+
+/* ---------- Nombre ---------- */
+const guardado = (() => { try { return localStorage.getItem('m40-nombre') || ''; } catch { return ''; } })();
+function conNombre(n) {
+  S.nombre = n.trim().replace(/\s+/g, ' ').slice(0, 40);
+  try { localStorage.setItem('m40-nombre', S.nombre); } catch {}
+  $('#hola').textContent = S.nombre; $('#no-eres').textContent = S.nombre;
+  $('#paso-nombre').classList.add('oculto'); $('#paso-saludo').classList.remove('oculto');
+}
+$('#paso-nombre').onsubmit = e => {
+  e.preventDefault();
+  const n = $('#nombre').value.trim();
+  if (!n) { $('#nombre').focus(); $('#nombre').style.borderColor = '#E0645A'; return; }
+  conNombre(n); $('#hola').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+$('#nombre').oninput = () => { $('#nombre').style.borderColor = ''; };
+$('#b-cambiar').onclick = () => { $('#paso-saludo').classList.add('oculto'); $('#paso-nombre').classList.remove('oculto'); $('#nombre').value = S.nombre; $('#nombre').focus(); };
+if (guardado) conNombre(guardado);
 leerJuego().then(j => { S.juego = j; pintarPuntos(j.total); pintarJuego(); }).catch(e => console.warn('juego', e));
 
 /* ---------- Cámara ---------- */
@@ -346,7 +376,7 @@ async function enviarFirebase() {
     E.subido = true;
   }
   if (!E.guardado) {
-    await fs.setDoc(E.ref, { path: E.path, tipo: S.blob.type || 'video/mp4', apodo: S.apodo || '', tiempo: S.tiempo || '', duracion: S.dur || 0, creado: fs.serverTimestamp(), visible: false });
+    await fs.setDoc(E.ref, { path: E.path, tipo: S.blob.type || 'video/mp4', apodo: S.apodo || '', tiempo: S.tiempo || '', duracion: S.dur || 0, creado: fs.serverTimestamp(), visible: false, nombre: S.nombre });
     E.guardado = true; progreso(.96);
   }
   const statsRef = fs.doc(db, 'stats', 'juego');

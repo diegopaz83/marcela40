@@ -12,7 +12,8 @@ service cloud.firestore {
 
     // Cada saludo: cualquiera puede CREAR uno (sin cuenta), nadie más lo puede leer
     match /saludos/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['path','tipo','apodo','tiempo','duracion','creado','visible'])
+      allow create: if request.resource.data.keys().hasOnly(['path','tipo','apodo','tiempo','duracion','creado','visible','nombre'])
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() > 0 && request.resource.data.nombre.size() <= 40
         && request.resource.data.path is string
         && request.resource.data.path.matches('saludos/' + id + '[.][a-z0-9]{2,5}')
         && request.resource.data.tipo is string && request.resource.data.tipo.size() < 60

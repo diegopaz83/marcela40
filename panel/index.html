@@ -122,7 +122,7 @@ function pintar() {
       const v = el.querySelector('video'); v.src = s.url;
       v.onclick = () => { const m = $('#v-video'); m.src = s.url; $('#ver').classList.add('on'); m.play().catch(() => {}); };
     }
-    el.querySelector('.t').textContent = `Saludo nº ${s.n}`;
+    el.querySelector('.t').textContent = s.nombre ? `Nº ${s.n} · ${s.nombre}` : `Saludo nº ${s.n}`;
     el.querySelector('.d').textContent = s.duracion ? `0:${String(s.duracion).padStart(2, '0')}` : '';
     const ap = s.apodo ? `Le dice ${CONFIG.apodos[s.apodo] || s.apodo}` : 'Sin apodo';
     el.querySelector('.a').textContent = `${ap}${s.tiempo ? ' · ' + (CONFIG.tiempos[s.tiempo] || s.tiempo) : ''}`;
