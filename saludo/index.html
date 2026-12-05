@@ -67,9 +67,9 @@
   <section class="cuerpo">
     <h1 style="font-size:31px;line-height:1.15">Regálame 40 segundos de tu tiempo para desearle feliz cumpleaños a <span class="gold script" style="font-size:44px">Marcela</span></h1>
 
-    <form class="tarjeta" id="paso-nombre" style="display:flex;flex-direction:column;gap:14px" autocomplete="on">
+    <form class="tarjeta" id="paso-nombre" style="display:flex;flex-direction:column;gap:14px" autocomplete="off">
       <label for="nombre" style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo te conoce Marcela?</label>
-      <input id="nombre" name="name" autocomplete="name" maxlength="40" enterkeyhint="next" style="min-height:58px;border-radius:16px;border:1px solid var(--oro);background:transparent;color:var(--crema);font:500 19px var(--sans);padding:0 16px">
+      <input id="nombre" name="quien" autocomplete="off" autocapitalize="sentences" maxlength="40" enterkeyhint="next" style="min-height:58px;border-radius:16px;border:1px solid var(--oro);background:transparent;color:var(--crema);font:500 19px var(--sans);padding:0 16px">
       <div class="suave" style="font-size:16px;margin-top:-4px">Por ejemplo: <b style="color:var(--oro-claro)">La tía Gladys</b></div>
       <button class="btn-oro" id="b-siguiente" type="submit">Siguiente</button>
     </form>
@@ -263,7 +263,11 @@ $('#paso-nombre').onsubmit = e => {
   conNombre(n); $('#hola').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 $('#nombre').oninput = () => { $('#nombre').style.borderColor = ''; };
-$('#b-cambiar').onclick = () => { $('#paso-saludo').classList.add('oculto'); $('#paso-nombre').classList.remove('oculto'); $('#nombre').value = S.nombre; $('#nombre').focus(); };
+$('#b-cambiar').onclick = () => {
+  S.nombre = ''; try { localStorage.removeItem('m40-nombre'); } catch {}
+  $('#paso-saludo').classList.add('oculto'); $('#paso-nombre').classList.remove('oculto');
+  $('#nombre').value = ''; $('#paso-nombre').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#nombre').focus({ preventScroll: true });
+};
 if (guardado) conNombre(guardado);
 leerJuego().then(j => { S.juego = j; pintarPuntos(j.total); pintarJuego(); }).catch(e => console.warn('juego', e));
 
