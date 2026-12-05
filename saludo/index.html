@@ -351,7 +351,7 @@ async function enviarFirebase() {
     E.subido = true;
   }
   if (!E.guardado) {
-    await fs.setDoc(E.ref, { path: E.path, tipo: S.blob.type || 'video/mp4', apodo: S.apodo || '', tiempo: S.tiempo || '', duracion: S.dur || 0, creado: fs.serverTimestamp(), visible: true });
+    await fs.setDoc(E.ref, { path: E.path, tipo: S.blob.type || 'video/mp4', apodo: S.apodo || '', tiempo: S.tiempo || '', duracion: S.dur || 0, creado: fs.serverTimestamp(), visible: false });
     E.guardado = true; progreso(.96);
   }
   const statsRef = fs.doc(db, 'stats', 'juego');

@@ -19,7 +19,7 @@ service cloud.firestore {
         && request.resource.data.apodo is string && request.resource.data.apodo.size() < 30
         && request.resource.data.tiempo is string && request.resource.data.tiempo.size() < 30
         && request.resource.data.duracion is int && request.resource.data.duracion <= 60
-        && request.resource.data.visible == true
+        && request.resource.data.visible == false
         && request.resource.data.creado == request.time;
       allow read: if esDiego() || (esMarcela() && resource.data.visible == true);
       allow update, delete: if esDiego();
