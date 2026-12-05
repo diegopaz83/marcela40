@@ -80,7 +80,7 @@ let saludos = [], actual = -1, seguido = false;
 const ir = id => $$('.pantalla').forEach(p => p.classList.toggle('on', p.id === id));
 
 const apodoDe = s => CONFIG.apodos[s.apodo] || s.apodo;
-const etiqueta = s => s.nombre ? (s.apodo ? `${s.nombre} le dice «${apodoDe(s)}»` : s.nombre) : (s.apodo ? `Le dice ${apodoDe(s)}` : `Saludo ${s.n}`);
+const etiqueta = s => s.nombre ? (s.apodo ? `Saludo de «${s.nombre}» para «${apodoDe(s)}»` : `Saludo de «${s.nombre}»`) : (s.apodo ? `Saludo ${s.n} · Le dice ${apodoDe(s)}` : `Saludo ${s.n}`);
 
 async function cargar() {
   if (SIMULADO) {
@@ -113,7 +113,7 @@ function pintar() {
   saludos.forEach((s, i) => {
     const b = document.createElement('button'); b.className = 'fila';
     b.innerHTML = `<span class="globo ${tipoGlobo(i)}" style="width:30px;height:36px;flex:none" aria-hidden="true"></span><span style="flex:1"></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#D9B25F"/></svg>`;
-    b.children[1].textContent = s.nombre ? etiqueta(s) : `Saludo ${s.n} · ${etiqueta(s)}`;
+    b.children[1].textContent = etiqueta(s);
     b.onclick = () => abrir(i, false);
     lista.appendChild(b);
   });
