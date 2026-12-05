@@ -366,6 +366,10 @@ async function enviar() {
     const n = SIMULADO ? await enviarSimulado() : await enviarFirebase();
     $('#globo-n').textContent = n; $('#tu-globo').textContent = `Tu globo es el nº ${n}`;
     ir('s-listo');
+    // ciclo terminado: el próximo saludo en este celular empieza de cero
+    S.nombre = ''; S.apodo = ''; try { localStorage.removeItem('m40-nombre'); } catch {}
+    $('#nombre').value = ''; $('#paso-saludo').classList.add('oculto'); $('#paso-nombre').classList.remove('oculto');
+    $('#t-apodo').classList.remove('ido', 'oculto'); $('#bar-apodo').classList.add('oculto'); pintarJuego();
   } catch (e) { console.error(e); ir('s-error'); }
 }
 function enviarSimulado() {
