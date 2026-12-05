@@ -30,6 +30,12 @@
   .rec i{width:11px;height:11px;border-radius:50%;background:#E5484D;animation:late 1s infinite}
   .anillo{position:absolute;right:14px;bottom:14px;width:112px;height:112px}
   .anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+  #t-apodo{transition:opacity .5s,max-height .6s;max-height:900px;overflow:hidden}
+  #t-apodo.ido{opacity:0;max-height:0;padding:0;border:0;margin:0}
+  #b-empezar{animation:late 1.6s ease-in-out infinite}
+  @keyframes late{50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(230,207,151,.18)}}
+  .anillo.fin circle#arco{stroke:#E0645A}
+  .anillo.fin b{color:#FFD9D4;animation:late 1s ease-in-out infinite}
   .anillo b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:800;font-size:46px;color:#FFF8E6;text-shadow:0 2px 8px rgba(0,0,0,.6)}
   .acciones{display:flex;flex-direction:column;gap:10px}
   .icono{width:112px;height:112px;border-radius:50%;border:1px solid var(--oro);display:flex;align-items:center;justify-content:center;background:rgba(217,178,95,.08)}
@@ -58,24 +64,17 @@
   <section class="cuerpo">
     <h1 style="font-size:31px;line-height:1.15">Regálame 40 segundos de tu tiempo para desearle feliz cumpleaños a <span class="gold script" style="font-size:44px">Marcela</span></h1>
 
-    <div class="tarjeta" style="display:flex;flex-direction:column;gap:16px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo le dices tú?</div><div class="kicker" style="font-size:11px">El juego</div></div>
+    <div class="tarjeta" id="t-apodo" style="display:flex;flex-direction:column;gap:16px">
+      <div style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo le dices tú?</div>
       <div class="opciones" id="op-apodo"></div>
       <div class="barras oculto" id="bar-apodo"></div>
-      <div id="consejo" style="font-size:19px;font-weight:600;color:var(--oro-claro)">Elige uno y empieza tu saludo como le hablarías siempre.</div>
-    </div>
-
-    <div class="tarjeta" style="display:flex;flex-direction:column;gap:16px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:20px;font-weight:600;color:var(--crema)">¿Hace cuánto la conoces?</div><div class="kicker" style="font-size:11px">El juego</div></div>
-      <div class="opciones" id="op-tiempo"></div>
-      <div class="barras oculto" id="bar-tiempo"></div>
-      <div id="reaccion" class="oculto" style="font-size:19px;font-weight:600;color:var(--oro-claro)"></div>
     </div>
 
     <button class="btn-oro" id="b-grabar">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#140F0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>
       Grabar mi saludo
     </button>
+    <div class="suave centro" style="font-size:15px;margin-top:-6px">Tu celular te pedirá permiso para usar la cámara: toca «Permitir».</div>
     <button class="enlace" data-subir>¿Prefieres subir un video que ya tienes?</button>
 
     <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
@@ -96,7 +95,7 @@
     <video id="vivo" class="espejo" autoplay muted playsinline></video>
     <video id="repro" class="oculto" playsinline controls preload="metadata"></video>
     <svg class="guia" id="guia" viewBox="0 0 350 500" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="175" cy="215" rx="96" ry="122" fill="none" stroke="#E6CF97" stroke-width="2" stroke-dasharray="8 8" opacity=".8"/></svg>
-    <div class="aviso" id="aviso">Pon tu cara dentro del óvalo.<br><b style="color:var(--oro-claro)" id="aviso-apodo">Empieza con su apodo.</b></div>
+    <div class="aviso" id="aviso">Pon tu cara dentro del óvalo.<br><b style="color:var(--oro-claro)">Cuando estés listo, toca el botón dorado de abajo.</b></div>
     <div class="rec oculto" id="rec"><i></i>Grabando</div>
     <div class="anillo oculto" id="anillo" aria-hidden="true">
       <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(0,0,0,.55)" stroke="rgba(255,255,255,.18)" stroke-width="6"/><circle id="arco" cx="50" cy="50" r="44" fill="none" stroke="#E6CF97" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
@@ -109,7 +108,7 @@
     <button class="btn-oro" id="b-empezar"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#7B1F2A"/></svg>Empezar a grabar</button>
   </div>
   <div class="acciones oculto" id="a-grabando">
-    <div class="suave centro" style="font-size:16px">¿Ya terminaste? Toca «Terminar».</div>
+    <div class="suave centro" style="font-size:16px" id="t-grabando">¿Ya terminaste? Toca «Terminar».</div>
     <button class="btn-linea" id="b-terminar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#F3DDA0"/></svg>Terminar</button>
   </div>
   <div class="acciones oculto" id="a-revisar">
@@ -220,15 +219,9 @@ function barras(cont, mapa, conteo, elegido) {
 function pintarJuego() {
   const j = S.juego || { apodos: {}, tiempos: {} };
   $$('#op-apodo .apo').forEach(b => { const on = b.dataset.k === S.apodo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  $$('#op-tiempo .apo').forEach(b => { const on = b.dataset.k === S.tiempo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   if (S.apodo) {
     $('#bar-apodo').classList.remove('oculto'); barras($('#bar-apodo'), CONFIG.apodos, j.apodos, S.apodo);
-    $('#consejo').textContent = `¡Entonces empieza tu saludo con «${CONFIG.apodos[S.apodo]}»!`;
-    $('#aviso-apodo').textContent = `Empieza con «${CONFIG.apodos[S.apodo]}».`;
-  }
-  if (S.tiempo) {
-    $('#bar-tiempo').classList.remove('oculto'); barras($('#bar-tiempo'), CONFIG.tiempos, j.tiempos, S.tiempo);
-    $('#reaccion').classList.remove('oculto'); $('#reaccion').textContent = CONFIG.reacciones[S.tiempo] || '';
+    clearTimeout(S.tApodo); S.tApodo = setTimeout(() => { $('#t-apodo').classList.add('ido'); setTimeout(() => $('#t-apodo').classList.add('oculto'), 650); }, 3500);
   }
 }
 function pintarPuntos(total) {
@@ -237,7 +230,6 @@ function pintarPuntos(total) {
   $('#van').textContent = total ? `ya van ${total}` : 'sé de los primeros';
 }
 opciones($('#op-apodo'), CONFIG.apodos, 'apodo');
-opciones($('#op-tiempo'), CONFIG.tiempos, 'tiempo');
 pintarPuntos(0);
 leerJuego().then(j => { S.juego = j; pintarPuntos(j.total); pintarJuego(); }).catch(e => console.warn('juego', e));
 
@@ -288,11 +280,14 @@ function empezar() {
   S.rec.onstop = alTerminar;
   S.rec.start(1000);
   const inicio = performance.now(), total = CONFIG.duracion * 1000;
+  S.fin = false; $('#anillo').classList.remove('fin'); $('#t-grabando').textContent = '¿Ya terminaste? Toca «Terminar».'; $('#t-grabando').style.cssText = 'font-size:16px';
   modo('grabando'); $('#anuncio').textContent = 'Grabando';
   S.t = setInterval(() => {
     const pasado = performance.now() - inicio, quedan = Math.max(0, total - pasado);
     S.dur = Math.min(CONFIG.duracion, Math.round(pasado / 1000));
-    $('#seg').textContent = Math.ceil(quedan / 1000);
+    const seg = Math.ceil(quedan / 1000);
+    $('#seg').textContent = seg;
+    if (seg <= 5 && !S.fin) { S.fin = true; $('#anillo').classList.add('fin'); $('#t-grabando').textContent = '¡Despídete! Quedan 5 segundos.'; $('#t-grabando').style.cssText = 'font-size:20px;font-weight:600;color:#FFD9D4'; navigator.vibrate?.([200, 100, 200]); }
     $('#arco').style.strokeDashoffset = 276.5 * (pasado / total);
     if (quedan <= 0) terminar();
   }, 200);

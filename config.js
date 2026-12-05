@@ -17,10 +17,10 @@ export const CONFIG = {
   // Saludos
   duracion: 40,                        // segundos
   maxMB: 60,
-  fechaLimite: 'miércoles 9 de diciembre',
+  fechaLimite: 'viernes 11 de diciembre',
 
   // El juego: clave (sin espacios) → texto del botón
-  apodos: { Jenny: 'Jenny', Marzo: 'Marzo', Marzito: 'Marzito', Marce: 'Marce' },
+  apodos: { Marcela: 'Marcela', Marzo: 'Marzo', Marzito: 'Marzito', Marce: 'Marce' },
   tiempos: {
     toda_la_vida: 'Toda la vida',
     uuu: 'Uuuuuuuuu',
