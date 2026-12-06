@@ -93,10 +93,10 @@
     </div>
     <div class="masthead"><span class="marca">MARCELA <i class="gold">40</i></span><span class="kicker" style="font-size:11px">Un saludo en video</span></div>
     <div class="regla"></div>
-    <form class="tarjeta" id="paso-nombre" style="display:flex;flex-direction:column;gap:14px;margin-top:8px" autocomplete="off">
-      <label for="nombre" style="font-size:22px;font-weight:600;color:var(--crema)">¿Cómo te conoce Marcela?</label>
+    <form class="tarjeta" id="paso-nombre" style="display:flex;flex-direction:column;gap:14px;margin:auto 0" autocomplete="off">
+      <label for="nombre" style="display:flex;flex-direction:column;gap:6px"><span style="font-size:24px;font-weight:600;color:var(--crema)">¿Cómo te conoce Marcela?</span><span class="suave" style="font-size:17px">Escribe tu nombre aquí abajo.</span></label>
       <input id="nombre" name="quien" autocomplete="off" autocapitalize="sentences" maxlength="40" enterkeyhint="next" style="min-height:58px;border-radius:16px;border:1px solid var(--oro);background:transparent;color:var(--crema);font:500 19px var(--sans);padding:0 16px">
-      <div class="suave" style="font-size:16px;margin-top:-4px">Por ejemplo: <b style="color:var(--oro-claro)">La tía Gladys</b></div>
+      <div class="suave" style="font-size:16px;margin-top:-4px;line-height:1.5">Por ejemplo: <b style="color:var(--oro-claro)">La tía Gladys</b> · <b style="color:var(--oro-claro)">Carlos, el del trabajo</b> · <b style="color:var(--oro-claro)">Tu prima Ana</b></div>
       <button class="btn-oro" id="b-siguiente" type="submit">Siguiente</button>
     </form>
   </div>
@@ -132,18 +132,20 @@
       <div style="font-size:24px;font-weight:600;color:var(--oro-claro);overflow-wrap:anywhere">Hola, <span data-hola></span></div>
       <button class="btn-linea" data-cambiar type="button" style="width:auto;flex:none;min-height:44px;padding:0 14px;font-size:15px;border-radius:14px;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Cambiar nombre</button>
     </div>
-    <h1 style="font-size:30px;line-height:1.15">¡Listo para grabar!</h1>
-    <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
-      <div class="puntos" id="puntos" aria-hidden="true"></div>
-      <div class="suave" style="font-size:15px">40 globos para sus 40 · <span style="color:var(--oro-claro)" id="van"></span></div>
+    <div style="margin:auto 0;display:flex;flex-direction:column;gap:16px">
+      <h1 style="font-size:30px;line-height:1.15;text-align:center">¡Listo para grabar!</h1>
+      <div class="suave centro" style="font-size:18px">Toca el botón dorado:</div>
+      <button class="btn-oro latido" id="b-grabar" style="min-height:84px;font-size:24px;border-radius:24px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#140F0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>
+        Grabar mi saludo
+      </button>
+      <div class="suave centro" style="font-size:15px">Tu celular te pedirá permiso para usar la cámara: toca «Permitir».</div>
     </div>
-    <div style="flex:1;min-height:8px"></div>
-    <button class="btn-oro latido" id="b-grabar">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#140F0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>
-      Grabar mi saludo
-    </button>
-    <div class="suave centro" style="font-size:15px;margin-top:-6px">Tu celular te pedirá permiso para usar la cámara: toca «Permitir».</div>
     <button class="enlace" data-subir>¿Prefieres subir un video que ya tienes?</button>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+      <div class="puntos" id="puntos" aria-hidden="true"></div>
+      <div class="suave" style="font-size:14px">40 globos para sus 40 · <span style="color:var(--oro-claro)" id="van"></span></div>
+    </div>
   </div>
 </div>
 
@@ -317,7 +319,8 @@ function conNombre(n) {
   try { localStorage.setItem('m40-nombre', S.nombre); } catch {}
   $$('[data-hola]').forEach(e => e.textContent = S.nombre);
 }
-$('#b-empezar-paso').onclick = () => paso(S.nombre ? 3 : 2);
+$('[data-paso="1"]').onclick = () => paso(S.nombre ? 3 : 2);
+$('[data-paso="1"]').style.cursor = 'pointer';
 $('#paso-nombre').onsubmit = e => {
   e.preventDefault();
   const n = $('#nombre').value.trim();
