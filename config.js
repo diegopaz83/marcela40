@@ -10,9 +10,9 @@ export const CONFIG = {
   // Invitación — deja hora o mapa en '' y salen como «Por confirmar»
   fechaTexto: 'Sábado 12 de diciembre de 2026',
   fechaCorta: 'SÁB 12 DIC · CALI',
-  hora: '',                            // ej.: '4:00 p. m.'
-  lugar: 'Níspero Restaurante · Cali',
-  mapa: '',                            // enlace de Google Maps
+  hora: '5:30 p. m.',
+  lugar: 'Sabor Molido Rooftop · Ciudad Jardín, Cali',
+  mapa: 'https://www.google.com/maps/search/?api=1&query=Sabor%20Molido%20Rooftop%20Cra.%20105%20%2314-89%20Cali&query_place_id=ChIJbYxAZQChMI4RqoWxkPggwGY',
 
   // Saludos
   duracion: 40,                        // segundos
