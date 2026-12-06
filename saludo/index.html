@@ -30,8 +30,18 @@
   .rec i{width:11px;height:11px;border-radius:50%;background:#E5484D;animation:late 1s infinite}
   .anillo{position:absolute;right:14px;bottom:14px;width:112px;height:112px}
   .anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
-  #t-apodo{transition:opacity .5s,max-height .6s;max-height:900px;overflow:hidden}
-  #t-apodo.ido{opacity:0;max-height:0;padding:0;border:0;margin:0}
+  .paso{display:none;flex-direction:column;gap:18px;height:100svh;overflow:hidden;padding:14px 22px 26px}
+  .paso.on{display:flex;animation:sube .4s ease both}
+  .hero-caja{flex:1;min-height:0;position:relative;overflow:hidden}
+  .hero-caja .hero{position:absolute;left:0;right:0;top:0;transform-origin:top center}
+  .paso-pie{display:flex;flex-direction:column;gap:14px;padding:12px 22px calc(18px + env(safe-area-inset-bottom))}
+  .barra-paso{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+  .atras{display:flex;align-items:center;gap:4px;background:none;border:0;color:var(--oro-claro);font:500 17px var(--sans);padding:8px 8px 8px 0;cursor:pointer}
+  .pasos{display:flex;gap:8px}.pasos i{width:10px;height:10px;border-radius:50%;border:1px solid var(--oro)}.pasos i.on{background:var(--oro)}
+  .fila-hola{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .latido{animation:late 1.6s ease-in-out infinite}
+  .paso .masthead .marca{white-space:nowrap;font-size:20px}
+  @media (max-height:740px){.paso .masthead,.paso .regla{display:none}.paso{gap:14px}}
   #b-empezar{animation:late 1.6s ease-in-out infinite}
   @keyframes late{50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(230,207,151,.18)}}
   .anillo.medio circle#arco{stroke:#F2C94C}
@@ -48,9 +58,13 @@
 <body>
 <main class="app">
 
-<!-- 1. INICIO -->
+<!-- 1. INICIO: 4 pasos sin scroll -->
 <div class="pantalla on" id="s-inicio" style="flex-direction:column">
-  <section class="escena hero" aria-label="Portada">
+
+  <!-- Paso 1: portada -->
+  <div class="paso on" data-paso="1" style="padding:0">
+    <div class="hero-caja" id="hero-caja">
+  <section class="escena hero" id="hero" aria-label="Portada">
     <div class="masthead" style="top:18px;left:20px;right:20px">
       <span class="marca">MARCELA <i class="gold">40</i></span>
       <span class="kicker" style="font-size:11px">Un saludo en video</span>
@@ -63,42 +77,74 @@
     <div class="piso" style="bottom:4px;right:6px;width:180px;height:28px"></div>
     <div class="bailando" id="baile" role="img" aria-label="Marcela bailando" style="bottom:10px;right:8px;width:200px;height:334px"></div>
   </section>
+    </div>
+    <div class="paso-pie">
+      <h1 style="font-size:29px;line-height:1.15">Regálame 40 segundos de tu tiempo para desearle feliz cumpleaños a <span class="gold script" style="font-size:42px">Marcela</span></h1>
+      <button class="btn-oro latido" id="b-empezar-paso" type="button">Empezar</button>
+      <div class="suave centro" style="font-size:14px;line-height:1.45">Graba antes del <b style="color:var(--oro-claro)" data-c="fechaLimite"></b>.<br>Es sorpresa: no compartas este enlace en grupos donde esté Marcela.</div>
+    </div>
+  </div>
 
-  <section class="cuerpo">
-    <h1 style="font-size:31px;line-height:1.15">Regálame 40 segundos de tu tiempo para desearle feliz cumpleaños a <span class="gold script" style="font-size:44px">Marcela</span></h1>
-
-    <form class="tarjeta" id="paso-nombre" style="display:flex;flex-direction:column;gap:14px" autocomplete="off">
-      <label for="nombre" style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo te conoce Marcela?</label>
+  <!-- Paso 2: nombre -->
+  <div class="paso" data-paso="2">
+    <div class="barra-paso">
+      <button class="atras" type="button" data-atras aria-label="Atrás"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Atrás</button>
+      <div class="pasos" aria-label="Paso 2 de 4"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="masthead"><span class="marca">MARCELA <i class="gold">40</i></span><span class="kicker" style="font-size:11px">Un saludo en video</span></div>
+    <div class="regla"></div>
+    <form class="tarjeta" id="paso-nombre" style="display:flex;flex-direction:column;gap:14px;margin-top:8px" autocomplete="off">
+      <label for="nombre" style="font-size:22px;font-weight:600;color:var(--crema)">¿Cómo te conoce Marcela?</label>
       <input id="nombre" name="quien" autocomplete="off" autocapitalize="sentences" maxlength="40" enterkeyhint="next" style="min-height:58px;border-radius:16px;border:1px solid var(--oro);background:transparent;color:var(--crema);font:500 19px var(--sans);padding:0 16px">
       <div class="suave" style="font-size:16px;margin-top:-4px">Por ejemplo: <b style="color:var(--oro-claro)">La tía Gladys</b></div>
       <button class="btn-oro" id="b-siguiente" type="submit">Siguiente</button>
     </form>
+  </div>
 
-    <div id="paso-saludo" class="oculto" style="display:flex;flex-direction:column;gap:inherit">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-      <div style="font-size:24px;font-weight:600;color:var(--oro-claro);overflow-wrap:anywhere">Hola, <span id="hola"></span></div>
-      <button class="btn-linea" id="b-cambiar" type="button" style="width:auto;flex:none;min-height:44px;padding:0 14px;font-size:15px;border-radius:14px;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Cambiar nombre</button>
+  <!-- Paso 3: apodo -->
+  <div class="paso" data-paso="3">
+    <div class="barra-paso">
+      <button class="atras" type="button" data-atras aria-label="Atrás"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Atrás</button>
+      <div class="pasos" aria-label="Paso 3 de 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    </div>
+    <div class="masthead"><span class="marca">MARCELA <i class="gold">40</i></span><span class="kicker" style="font-size:11px">Un saludo en video</span></div>
+    <div class="regla"></div>
+    <div class="fila-hola">
+      <div style="font-size:24px;font-weight:600;color:var(--oro-claro);overflow-wrap:anywhere">Hola, <span data-hola></span></div>
+      <button class="btn-linea" data-cambiar type="button" style="width:auto;flex:none;min-height:44px;padding:0 14px;font-size:15px;border-radius:14px;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Cambiar nombre</button>
     </div>
     <div class="tarjeta" id="t-apodo" style="display:flex;flex-direction:column;gap:16px">
-      <div style="font-size:20px;font-weight:600;color:var(--crema)">¿Cómo le dices tú?</div>
+      <div style="font-size:22px;font-weight:600;color:var(--crema)">¿Cómo le dices tú?</div>
       <div class="opciones" id="op-apodo"></div>
       <div class="barras oculto" id="bar-apodo"></div>
     </div>
+  </div>
 
-    <button class="btn-oro" id="b-grabar">
+  <!-- Paso 4: grabar -->
+  <div class="paso" data-paso="4">
+    <div class="barra-paso">
+      <button class="atras" type="button" data-atras aria-label="Atrás"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Atrás</button>
+      <div class="pasos" aria-label="Paso 4 de 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    </div>
+    <div class="masthead"><span class="marca">MARCELA <i class="gold">40</i></span><span class="kicker" style="font-size:11px">Un saludo en video</span></div>
+    <div class="regla"></div>
+    <div class="fila-hola">
+      <div style="font-size:24px;font-weight:600;color:var(--oro-claro);overflow-wrap:anywhere">Hola, <span data-hola></span></div>
+      <button class="btn-linea" data-cambiar type="button" style="width:auto;flex:none;min-height:44px;padding:0 14px;font-size:15px;border-radius:14px;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Cambiar nombre</button>
+    </div>
+    <h1 style="font-size:30px;line-height:1.15">¡Listo para grabar!</h1>
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+      <div class="puntos" id="puntos" aria-hidden="true"></div>
+      <div class="suave" style="font-size:15px">40 globos para sus 40 · <span style="color:var(--oro-claro)" id="van"></span></div>
+    </div>
+    <div style="flex:1;min-height:8px"></div>
+    <button class="btn-oro latido" id="b-grabar">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#140F0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>
       Grabar mi saludo
     </button>
     <div class="suave centro" style="font-size:15px;margin-top:-6px">Tu celular te pedirá permiso para usar la cámara: toca «Permitir».</div>
     <button class="enlace" data-subir>¿Prefieres subir un video que ya tienes?</button>
-    </div>
-
-    <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
-      <div class="puntos" id="puntos" aria-hidden="true"></div>
-      <div class="suave" style="font-size:15px">40 globos para sus 40 · <span style="color:var(--oro-claro)" id="van"></span></div>
-    </div>
-    <div class="suave centro" style="font-size:15px;line-height:1.5">Graba antes del <b style="color:var(--oro-claro)" data-c="fechaLimite"></b>.<br>Es sorpresa: no compartas este enlace en grupos donde esté Marcela.</div>
-  </section>
+  </div>
 </div>
 
 <!-- 2. CÁMARA (lista / grabando) y REVISAR -->
@@ -210,7 +256,7 @@ function opciones(cont, mapa, clave) {
   Object.entries(mapa).forEach(([k, texto]) => {
     const b = document.createElement('button');
     b.className = 'apo'; b.textContent = texto; b.setAttribute('aria-pressed', 'false');
-    b.onclick = () => { S[clave] = k; pintarJuego(); };
+    b.onclick = () => { S[clave] = k; pintarJuego(); if (clave === 'apodo') { clearTimeout(S.tApodo); S.tApodo = setTimeout(() => paso(4), 2200); } };
     b.dataset.k = k;
     cont.appendChild(b);
   });
@@ -237,7 +283,6 @@ function pintarJuego() {
   $$('#op-apodo .apo').forEach(b => { const on = b.dataset.k === S.apodo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   if (S.apodo) {
     $('#bar-apodo').classList.remove('oculto'); barras($('#bar-apodo'), CONFIG.apodos, j.apodos, S.apodo);
-    clearTimeout(S.tApodo); S.tApodo = setTimeout(() => { $('#t-apodo').classList.add('ido'); setTimeout(() => $('#t-apodo').classList.add('oculto'), 650); }, 3500);
   }
 }
 function pintarPuntos(total) {
@@ -248,27 +293,44 @@ function pintarPuntos(total) {
 opciones($('#op-apodo'), CONFIG.apodos, 'apodo');
 pintarPuntos(0);
 
+/* ---------- Pasos (sin scroll) ---------- */
+S.paso = 1;
+function paso(n) {
+  clearTimeout(S.tApodo); S.paso = n;
+  $$('.paso').forEach(p => p.classList.toggle('on', +p.dataset.paso === n));
+  if (n === 1) ajustarHero();
+  if (n === 2) setTimeout(() => $('#nombre').focus(), 350);
+}
+function ajustarHero() {
+  const caja = $('#hero-caja'), h = $('#hero'); if (!caja.clientHeight) return;
+  const k = Math.min(1, caja.clientHeight / 470, caja.clientWidth / 375);
+  h.style.transform = `scale(${k})`; h.style.width = (caja.clientWidth / k) + 'px';
+  h.style.left = ((caja.clientWidth - caja.clientWidth / k) / 2) + 'px';
+}
+addEventListener('resize', () => { if (S.paso === 1) ajustarHero(); });
+$$('[data-atras]').forEach(b => b.onclick = () => paso(Math.max(1, S.paso - 1)));
+
 /* ---------- Nombre ---------- */
 const guardado = (() => { try { return localStorage.getItem('m40-nombre') || ''; } catch { return ''; } })();
 function conNombre(n) {
   S.nombre = n.trim().replace(/\s+/g, ' ').slice(0, 40);
   try { localStorage.setItem('m40-nombre', S.nombre); } catch {}
-  $('#hola').textContent = S.nombre;
-  $('#paso-nombre').classList.add('oculto'); $('#paso-saludo').classList.remove('oculto');
+  $$('[data-hola]').forEach(e => e.textContent = S.nombre);
 }
+$('#b-empezar-paso').onclick = () => paso(S.nombre ? 3 : 2);
 $('#paso-nombre').onsubmit = e => {
   e.preventDefault();
   const n = $('#nombre').value.trim();
   if (!n) { $('#nombre').focus(); $('#nombre').style.borderColor = '#E0645A'; return; }
-  conNombre(n); $('#hola').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#nombre').blur(); conNombre(n); paso(3);
 };
 $('#nombre').oninput = () => { $('#nombre').style.borderColor = ''; };
-$('#b-cambiar').onclick = () => {
+$$('[data-cambiar]').forEach(b => b.onclick = () => {
   S.nombre = ''; try { localStorage.removeItem('m40-nombre'); } catch {}
-  $('#paso-saludo').classList.add('oculto'); $('#paso-nombre').classList.remove('oculto');
-  $('#nombre').value = ''; $('#paso-nombre').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#nombre').focus({ preventScroll: true });
-};
+  $('#nombre').value = ''; paso(2);
+});
 if (guardado) conNombre(guardado);
+requestAnimationFrame(ajustarHero);
 leerJuego().then(j => { S.juego = j; pintarPuntos(j.total); pintarJuego(); }).catch(e => console.warn('juego', e));
 
 /* ---------- Cámara ---------- */
@@ -368,8 +430,7 @@ async function enviar() {
     ir('s-listo');
     // ciclo terminado: el próximo saludo en este celular empieza de cero
     S.nombre = ''; S.apodo = ''; try { localStorage.removeItem('m40-nombre'); } catch {}
-    $('#nombre').value = ''; $('#paso-saludo').classList.add('oculto'); $('#paso-nombre').classList.remove('oculto');
-    $('#t-apodo').classList.remove('ido', 'oculto'); $('#bar-apodo').classList.add('oculto'); pintarJuego();
+    $('#nombre').value = ''; $('#bar-apodo').classList.add('oculto'); pintarJuego(); paso(1);
   } catch (e) { console.error(e); ir('s-error'); }
 }
 function enviarSimulado() {
