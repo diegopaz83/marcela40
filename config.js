@@ -15,8 +15,9 @@ export const CONFIG = {
   mapa: 'https://www.google.com/maps/search/?api=1&query=Sabor%20Molido%20Rooftop%20Cra.%20105%20%2314-89%20Cali&query_place_id=ChIJbYxAZQChMI4RqoWxkPggwGY',
 
   // Saludos
-  duracion: 40,                        // segundos
-  maxMB: 60,
+  duracion: 40,                        // segundos al grabar en la página
+  duracionSubida: 70,                  // segundos máximos al subir un video ya grabado
+  maxMB: 200,
   fechaLimite: 'viernes 11 de diciembre',
 
   // El juego: clave (sin espacios) → texto del botón

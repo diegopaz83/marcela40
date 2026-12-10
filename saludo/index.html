@@ -357,7 +357,7 @@ function modo(m) { // lista | grabando | revisar
 async function abrirCamara() {
   if (!puedeGrabar()) {
     $('#t-permiso').textContent = 'Este navegador no deja grabar';
-    $('#p-permiso').textContent = `Graba el video con la cámara de tu celular (máximo ${CONFIG.duracion} segundos) y súbelo aquí.`;
+    $('#p-permiso').textContent = `Graba el video con la cámara de tu celular (máximo ${CONFIG.duracionSubida} segundos) y súbelo aquí.`;
     $('#b-reintentar-cam').classList.add('oculto');
     return ir('s-permiso');
   }
@@ -415,8 +415,8 @@ $('#archivo').addEventListener('change', async e => {
   if (!f.type.startsWith('video/')) return alert('Ese archivo no es un video. Elige un video, por favor.');
   if (f.size > CONFIG.maxMB * 1024 * 1024) return alert(`El video es muy pesado (máximo ${CONFIG.maxMB} MB). Elige uno más corto.`);
   const d = await new Promise(res => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => res(v.duration); v.onerror = () => res(NaN); v.src = URL.createObjectURL(f); });
-  if (isFinite(d) && d > CONFIG.duracion + 1) return alert(`El video dura ${Math.round(d)} segundos. Elige uno de máximo ${CONFIG.duracion}.`);
-  S.blob = f; S.dur = isFinite(d) ? Math.round(d) : 0;
+  if (isFinite(d) && d > CONFIG.duracionSubida + 1) return alert(`El video dura ${Math.round(d)} segundos. Elige uno de máximo ${CONFIG.duracionSubida}.`);
+  S.blob = f; S.dur = isFinite(d) ? Math.min(CONFIG.duracionSubida, Math.round(d)) : 0;
   const ext = (f.name.split('.').pop() || '').toLowerCase();
   S.ext = /^[a-z0-9]{2,5}$/.test(ext) ? ext : (f.type.includes('webm') ? 'webm' : 'mp4');
   revisar();
